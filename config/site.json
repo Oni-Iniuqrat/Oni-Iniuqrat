@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "identidad": {
+    "pseudonimo": "Oni",
+    "alternativo": "Oni_Iniuqrat",
+    "github": "Oni-Iniuqrat",
+    "avatar": "assets/avatar/avatar-grafito.webp"
+  },
+  "tema": {
+    "nombre": "matrix-grafito",
+    "fondo": "#0b0d0c",
+    "panel": "#151917",
+    "texto": "#e6e9e7",
+    "texto_secundario": "#9aa39e",
+    "acento": "#3ddc84",
+    "capa_avatar": "#808080"
+  },
+  "preferencias": {
+    "animaciones": true,
+    "respetar_movimiento_reducido": true,
+    "easter_eggs": true
+  },
+  "secciones": [
+    { "id": "portada", "titulo": "Portada", "fuente": "content/identidad/perfil.md", "visible": true },
+    { "id": "perfil", "titulo": "Perfil e intereses", "fuente": "content/identidad/perfil.md", "visible": true },
+    { "id": "investigacion", "titulo": "Líneas de investigación", "fuente": "content/investigacion/", "visible": false },
+    { "id": "proyectos", "titulo": "Proyectos destacados", "fuente": "content/proyectos/", "visible": false },
+    { "id": "github", "titulo": "Actividad de GitHub", "fuente": "content/github/stats.json", "visible": false },
+    { "id": "referencias", "titulo": "Referencias", "fuente": "content/referencias/", "visible": false },
+    { "id": "evolution-log", "titulo": "Evolution Log", "fuente": "docs/evolution-log.md", "visible": true },
+    { "id": "objetivos", "titulo": "Próximos objetivos", "fuente": "docs/pendientes.md", "visible": true }
+  ]
+}
