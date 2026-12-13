@@ -156,7 +156,25 @@
   }
   btnPres.addEventListener('click', presentar);
 
-  addEventListener('hashchange', ruta);
+  // Easter egg: desactivable y con preferencia recordada.
+  const btnSor = $('#btn-sorpresa');
+  let sorpresa = true;
+  try { const g = localStorage.getItem('oni-sorpresa'); if (g !== null) sorpresa = g === '1'; } catch (e) {}
+  function aplicarSorpresa() {
+    const t = sorpresa ? 'Desactivar sorpresas' : 'Activar sorpresas';
+    btnSor.setAttribute('aria-pressed', sorpresa);
+    btnSor.setAttribute('aria-label', t); btnSor.dataset.tip = t;
+    btnSor.innerHTML = sorpresa ? ICONOS.sorpresa : ICONOS.sorpresa_no;
+    window.Sorpresa.activar(sorpresa && anim);
+  }
+  if (window.Sorpresa.iniciar(config, sorpresa && anim)) {
+    btnSor.hidden = false;
+    btnSor.addEventListener('click', () => { sorpresa = !sorpresa; try { localStorage.setItem('oni-sorpresa', sorpresa ? '1' : '0'); } catch (e) {} aplicarSorpresa(); });
+    btnAnim.addEventListener('click', aplicarSorpresa);
+    aplicarSorpresa();
+  }
+
+  addEventListener('hashchange', () => { ruta(); window.Sorpresa.alNavegar(); });
   aplicarAnim();
   await ruta();
 })();
