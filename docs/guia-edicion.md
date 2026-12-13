@@ -1,0 +1,59 @@
+# Guía para editar tu plataforma
+
+Todo se edita desde GitHub, sin instalar nada: abre el archivo, pulsa el lápiz (✏️), cambia el texto y pulsa **Commit changes**. En 1–2 minutos se actualizan el sitio y la portada del perfil.
+
+## Dónde está cada cosa
+
+| Quiero cambiar… | Archivo |
+|---|---|
+| Mi presentación, intereses y líneas de investigación | `content/identidad/perfil.md` |
+| Qué secciones se ven, su orden y sus títulos | `config/site.json` → `secciones` |
+| Colores del tema y de la capa del avatar | `config/site.json` → `tema` |
+| Frases y mensaje secreto del easter egg | `config/site.json` → `easter_eggs` |
+| Orden de las diapositivas | `presentaciones/principal.json` |
+| Historial de cambios | `docs/evolution-log.md` |
+| Próximos objetivos | `docs/pendientes.md` |
+
+La portada del perfil (`README.md`) se genera sola: **no la edites a mano**, cambia los archivos de arriba.
+
+## Ejemplos
+
+**Añadir intereses** en `content/identidad/perfil.md`:
+
+```markdown
+## Intereses
+
+- Ciberseguridad
+- Videojuegos retro
+```
+
+Cada `##` con contenido aparece en el sitio, como diapositiva en el modo presentar y en la portada del perfil. Las partes vacías no se muestran.
+
+**Añadir una frase al easter egg** en `config/site.json`:
+
+```json
+"frases": ["¡Wazzaaaaa!", "¡Ardiente!", "¡Bazinga!", "Tu nueva frase"]
+```
+
+Respeta las comillas y las comas: si el JSON queda mal escrito, el sitio no carga.
+
+**Mostrar una sección oculta**: en `config/site.json`, cambia `"visible": false` por `"visible": true`.
+
+**Marcar un objetivo como hecho** en `docs/pendientes.md`: cambia `- [ ]` por `- [x]`.
+
+## Formato de texto (Markdown)
+
+- `## Título` crea un apartado.
+- `- elemento` crea una lista.
+- `**negrita**`, `*cursiva*`, `` `código` ``.
+- `[texto](https://enlace)` crea un enlace.
+
+## Si cambias el diseño o el código
+
+Si editas archivos de `app/`, sube el número `?v=` en `index.html` (por ejemplo `?v=20261220`). Así nadie ve la versión antigua guardada en su navegador.
+
+## Atajos
+
+- Escribe **oni** en el sitio para llamar al easter egg.
+- En el modo presentar: ← → para moverte, **Esc** para salir.
+- Enlace directo a la presentación: `https://oni-iniuqrat.github.io/Oni-Iniuqrat/#presentar`

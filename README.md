@@ -17,9 +17,9 @@ Exploración, aprendizaje, investigación y evolución.
 
 ### Evolution Log
 
+- **2026-12-13** · Revisión final: icono de pestaña y guía de edición (`docs/guia-edicion.md`).
 - **2026-12-13** · README automático: la portada del perfil se genera desde `config/` y `content/` con cada cambio.
 - **2026-12-13** · Easter egg: Oni en pixel art asoma de vez en cuando; escribe «oni» para llamarlo. Desactivable.
-- **2026-12-13** · Modo presentar: diapositivas 16:9 desde los mismos `.md`, con teclado, progreso, pantalla completa y transiciones desactivables.
 
 <sub>[Historial completo](docs/evolution-log.md)</sub>
 
