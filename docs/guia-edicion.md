@@ -56,7 +56,7 @@ Si editas archivos de `app/`, sube el número `?v=` en `index.html` (por ejemplo
 ## Atajos
 
 - Escribe **oni** en el sitio para llamar al easter egg.
-- Pulsa a Oni cuando asome, o la pista animada de la portada, para jugar a Carrera digital.
+- La pista animada de la portada se puede conducir con ↑ ↓, el ratón o el dedo; su icono de esquina abre el juego a pantalla completa. Pulsar a Oni cuando asoma también lo abre.
 - Escribe **turbo** para jugar a Carrera digital (← → para moverte, Espacio para empezar, P para pausar). El código se cambia en `config/site.json` → `easter_eggs.codigo_juego`.
 - En el modo presentar: ← → para moverte, **Esc** para salir.
 - Enlace directo a la presentación: `https://oni-iniuqrat.github.io/Oni-Iniuqrat/#presentar`

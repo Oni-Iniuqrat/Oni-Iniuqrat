@@ -180,7 +180,14 @@
     const duracion = () => 600 + Math.random() * 300;       // ~10–15 s antes de chocar
     let limite = duracion();
 
+    // Control manual: teclas ↑ ↓ o arrastrar. Tras 3 s sin tocar, vuelve el piloto automático.
+    let manual = 0, destino = null;
     function piloto() {
+      if (manual > 0) {
+        manual -= 1; tiempo = 0;
+        if (destino !== null) { const dx = destino - m.jugador.x; m.giro = Math.abs(dx) < 1.5 ? 0 : Math.sign(dx); }
+        return;
+      }
       // Elige el carril con el rival más lejano por delante; al llegar el límite deja de esquivar.
       if (tiempo > limite) { const r = m.rivales.find(r => r.y < m.jugador.y && r.y > m.jugador.y - 120); if (r) objetivo = r.c; }
       else {
@@ -210,12 +217,17 @@
       } else {
         m.avanzar(dt, false);
         m.choque = Math.max(0, m.choque - dt);
-        if ((espera -= dt) <= 0) { m.reiniciar(); tiempo = 0; limite = duracion(); estado = 'conduce'; }
+        if ((espera -= dt) <= 0) { m.reiniciar(); tiempo = 0; limite = duracion(); estado = 'conduce'; manual = 0; destino = null; }
       }
       pintar();
     }
     m.avanzar(1, true); pintar();
+    const OFFSET = BORDE - 4;
     return {
+      // dir: -1 arriba, 1 abajo, 0 soltar (en pantalla la pista va de izquierda a derecha)
+      girar(dir) { manual = 180; destino = null; m.giro = dir; if (!dir) manual = 180; },
+      // yCanvas: posición vertical en píxeles del lienzo; el coche la sigue
+      apuntar(yCanvas) { manual = 180; destino = Math.max(BORDE + 2, Math.min(W - BORDE - 12, yCanvas + OFFSET - 5)); },
       activar(v) {
         if (v === activo) return; activo = v;
         if (v) { ultimoT = 0; raf = requestAnimationFrame(paso); } else { cancelAnimationFrame(raf); raf = 0; }

@@ -77,7 +77,11 @@
           ${lema ? `<p class="lema">${esc(lema)}</p>` : `<p>${esc(resumen(perfil.cuerpo.replace(/^#.*$/m, '')))}</p>`}
         </div>
       </section>
-      ${window.Carrera ? `<button type="button" class="bucle" aria-label="Jugar a Carrera digital" data-tip="Jugar a Carrera digital"><canvas aria-hidden="true"></canvas></button>` : ''}
+      ${window.Carrera ? `<div class="bucle" tabindex="0" role="group" aria-label="Pista animada: usa ↑ ↓, el ratón o el dedo para conducir">
+        <canvas aria-hidden="true"></canvas>
+        <p class="bucle-ayuda" aria-hidden="true">↑ ↓, ratón o dedo para conducir</p>
+        <button type="button" class="ico bucle-jugar" aria-label="Jugar a pantalla completa" data-tip="Jugar a pantalla completa">${ICONOS.expandir}</button>
+      </div>` : ''}
       <h2 class="titulo-bloque">Explorar</h2>
       <div class="tarjetas">${tarjetas.join('')}</div>`;
     lluvia.montar(main.querySelector('.lluvia'));
@@ -85,7 +89,18 @@
     if (bucle) {
       demo = window.Carrera.demo(bucle.querySelector('canvas'));
       demo.activar(anim && !document.body.classList.contains('jugando'));
-      bucle.addEventListener('click', () => { demo.activar(false); window.Carrera.abrir(); });
+      const cv = bucle.querySelector('canvas');
+      bucle.querySelector('.bucle-jugar').addEventListener('click', () => { demo.activar(false); window.Carrera.abrir(); });
+      bucle.addEventListener('keydown', e => {
+        if (e.key === 'ArrowUp') { e.preventDefault(); demo.girar(-1); }
+        else if (e.key === 'ArrowDown') { e.preventDefault(); demo.girar(1); }
+      });
+      bucle.addEventListener('keyup', e => { if (e.key === 'ArrowUp' || e.key === 'ArrowDown') demo.girar(0); });
+      const apuntar = e => { const r = cv.getBoundingClientRect(); demo.apuntar((e.clientY - r.top) * cv.height / r.height); };
+      let arrastrando = false;
+      cv.addEventListener('pointerdown', e => { arrastrando = true; cv.setPointerCapture(e.pointerId); apuntar(e); });
+      cv.addEventListener('pointermove', e => { if (arrastrando || e.pointerType === 'mouse') apuntar(e); });
+      for (const ev of ['pointerup', 'pointercancel']) cv.addEventListener(ev, () => { arrastrando = false; });
     } else demo = null;
   }
   let demo = null;
