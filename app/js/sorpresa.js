@@ -30,14 +30,14 @@
     nodo.setAttribute('role', 'status');
     nodo.innerHTML = `
       <div class="bocadillo">${esc(frase)}</div>
-      <button type="button" class="asoma" aria-label="Oni asoma. Pulsa para descubrir un secreto" data-tip="¿Un secreto?">
+      <button type="button" class="asoma" aria-label="Oni asoma. Pulsa para jugar a Carrera digital" data-tip="¿Jugamos?">
         <img src="${esc(cfg.sprite || 'assets/animaciones/oni-pixel.png')}" alt="" width="56" height="56">
       </button>`;
     document.body.appendChild(nodo);
     nodo.addEventListener('click', e => {
       if (e.target.closest('.cerrar-s')) quitar();
       else if (e.target.closest('.jugar')) { quitar(); window.Carrera.abrir(); }
-      else if (e.target.closest('.asoma')) mostrarSecreto();
+      else if (e.target.closest('.asoma')) { if (window.Carrera) { quitar(); window.Carrera.abrir(); } else mostrarSecreto(); }
     });
     timer = setTimeout(quitar, 2600);
   }

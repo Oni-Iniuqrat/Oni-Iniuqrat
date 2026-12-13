@@ -31,6 +31,7 @@
     btnAnim.dataset.tip = etiqueta;
     btnAnim.innerHTML = anim ? ICONOS.pausa : ICONOS.play;
     lluvia.activar(anim);
+    if (demo) demo.activar(anim);
   }
   btnAnim.addEventListener('click', () => { anim = !anim; try { localStorage.setItem('oni-anim', anim ? '1' : '0'); } catch (e) {} aplicarAnim(); });
 
@@ -73,17 +74,26 @@
         </div>
         <div>
           <h1><span>&gt;</span> ${esc(nombre)}</h1>
-          ${lema ? `<p class="lema">${esc(lema)}</p>` : ''}
-          <p>${esc(resumen(perfil.cuerpo.replace(/^#.*$/m, '')))}</p>
+          ${lema ? `<p class="lema">${esc(lema)}</p>` : `<p>${esc(resumen(perfil.cuerpo.replace(/^#.*$/m, '')))}</p>`}
         </div>
       </section>
+      ${window.Carrera ? `<button type="button" class="bucle" aria-label="Jugar a Carrera digital" data-tip="Jugar a Carrera digital"><canvas aria-hidden="true"></canvas></button>` : ''}
       <h2 class="titulo-bloque">Explorar</h2>
       <div class="tarjetas">${tarjetas.join('')}</div>`;
     lluvia.montar(main.querySelector('.lluvia'));
+    const bucle = main.querySelector('.bucle');
+    if (bucle) {
+      demo = window.Carrera.demo(bucle.querySelector('canvas'));
+      demo.activar(anim && !document.body.classList.contains('jugando'));
+      bucle.addEventListener('click', () => { demo.activar(false); window.Carrera.abrir(); });
+    } else demo = null;
   }
+  let demo = null;
+  window.Carrera && (window.Carrera._alCerrar = () => demo && demo.activar(anim));
 
   async function seccion(s) {
     lluvia.montar(null);
+    if (demo) { demo.activar(false); demo = null; }
     main.innerHTML = '<p class="cargando">Cargando…</p>';
     let html;
     try {

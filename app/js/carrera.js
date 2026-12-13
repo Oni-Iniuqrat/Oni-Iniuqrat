@@ -1,50 +1,91 @@
-// Minijuego original: carrera retro en vista cenital con estética Matrix.
-// Se abre desde el easter egg. Teclado (← → / A D, Espacio, P, Esc) o táctil.
+// Carrera digital: minijuego original en vista cenital con estética Matrix.
+// - Carrera.abrir(): partida a pantalla completa (teclado o táctil).
+// - Carrera.demo(canvas): bucle animado de la pista que conduce solo, choca y vuelve a empezar.
 (function () {
-  const W = 160, H = 240;              // resolución interna (pixel art)
-  const BORDE = 28;                    // ancho de cada arcén con lluvia digital
-  const CAR = [                        // 10×16; letras = colores de la paleta
-    '...aaaa...',
-    '..abbbba..',
-    '.aabccbaa.',
-    'kaabccbaak',
-    'kaabbbbaak',
-    '.aaddddaa.',
-    '.adddddda.',
-    '.aaarraaa.',
-    '.aaarraaa.',
-    '.aaarraaa.',
-    'kaaarraaak',
-    'kaabbbbaak',
-    '.aabccbaa.',
-    '.aabbbbaa.',
-    '..aaaaaa..',
-    '...e..e...'
+  const W = 160, H = 240, BORDE = 28;
+  const CARRILES = [BORDE + 12, BORDE + 47, BORDE + 82], VEL_CARRIL = [1.0, 0.65, 0.3];
+  const CAR = [
+    '...aaaa...', '..abbbba..', '.aabccbaa.', 'kaabccbaak', 'kaabbbbaak', '.aaddddaa.',
+    '.adddddda.', '.aaarraaa.', '.aaarraaa.', '.aaarraaa.', 'kaaarraaak', 'kaabbbbaak',
+    '.aabccbaa.', '.aabbbbaa.', '..aaaaaa..', '...e..e...'
   ];
   const PALETAS = {
-    oni:   { a: '#5c635f', b: '#2b302d', c: '#3ddc84', d: '#1b1f1d', r: '#e0303a', k: '#0b0d0c', e: '#3ddc84' },
-    morado:{ a: '#6b3fa0', b: '#3b2260', c: '#c9b6ff', d: '#24163b', r: '#e6e9e7', k: '#0b0d0c', e: '#ff5a5a' },
-    crema: { a: '#d8cdb8', b: '#8f8676', c: '#3a3f3c', d: '#5a5448', r: '#6b3fa0', k: '#0b0d0c', e: '#ff5a5a' },
-    rojo:  { a: '#b3262e', b: '#6e161b', c: '#ffd0d0', d: '#3d0c0f', r: '#e6e9e7', k: '#0b0d0c', e: '#ffcf4a' }
+    oni:    { a: '#5c635f', b: '#2b302d', c: '#3ddc84', d: '#1b1f1d', r: '#e0303a', k: '#0b0d0c', e: '#3ddc84' },
+    morado: { a: '#6b3fa0', b: '#3b2260', c: '#c9b6ff', d: '#24163b', r: '#e6e9e7', k: '#0b0d0c', e: '#ff5a5a' },
+    crema:  { a: '#d8cdb8', b: '#8f8676', c: '#3a3f3c', d: '#5a5448', r: '#6b3fa0', k: '#0b0d0c', e: '#ff5a5a' },
+    rojo:   { a: '#b3262e', b: '#6e161b', c: '#ffd0d0', d: '#3d0c0f', r: '#e6e9e7', k: '#0b0d0c', e: '#ffcf4a' }
   };
   const RIVALES = ['morado', 'crema', 'rojo'];
+  const CHARS = 'アイウエオカキクケコ01ONI<>/';
   const sprites = {};
-
-  function hacerSprite(pal) {
-    const c = document.createElement('canvas'); c.width = 10; c.height = 16;
-    const x = c.getContext('2d');
-    CAR.forEach((fila, y) => [...fila].forEach((ch, i) => { if (ch !== '.') { x.fillStyle = pal[ch]; x.fillRect(i, y, 1, 1); } }));
-    return c;
+  function preparar() {
+    for (const k in PALETAS) {
+      if (sprites[k]) continue;
+      const c = document.createElement('canvas'); c.width = 10; c.height = 16;
+      const x = c.getContext('2d'), pal = PALETAS[k];
+      CAR.forEach((fila, y) => [...fila].forEach((ch, i) => { if (ch !== '.') { x.fillStyle = pal[ch]; x.fillRect(i, y, 1, 1); } }));
+      sprites[k] = c;
+    }
   }
 
-  let abierto = null;
+  // Motor común: estado de la pista y dibujo en un contexto de W×H.
+  function motor(alto = H) {
+    const m = {
+      jugador: null, rivales: [], vel: 1.6, recorrido: 0, raya: 0, generar: 40, giro: 0, choque: 0,
+      lluvia: [...Array(8)].map((_, i) => ({ x: i < 4 ? 3 + i * 6 : W - BORDE + 3 + (i - 4) * 6, y: Math.random() * alto, v: 0.6 + Math.random() })),
+      reiniciar() { m.jugador = { x: W / 2 - 5, y: alto - 30 }; m.rivales = []; m.vel = 1.6; m.recorrido = 0; m.raya = 0; m.generar = 40; m.giro = 0; m.choque = 0; },
+      avanzar(dt, enMarcha) {
+        for (const g of m.lluvia) { g.y += g.v * dt * (enMarcha ? 1 + m.vel / 2 : 0.6); if (g.y > alto + 8) g.y = -4; }
+        if (!enMarcha) return false;
+        m.vel = Math.min(5, m.vel + 0.0009 * dt);
+        m.recorrido += m.vel * dt * 0.5; m.raya += m.vel * dt;
+        m.jugador.x = Math.max(BORDE + 2, Math.min(W - BORDE - 12, m.jugador.x + m.giro * (1.4 + m.vel * 0.25) * dt));
+        m.generar -= m.vel * dt;
+        if (m.generar <= 0) {
+          // Solo aparece un rival si queda al menos otro carril libre arriba: nunca hay muros imposibles.
+          const libres = [0, 1, 2].filter(c => !m.rivales.some(r => r.c === c && r.y < 40));
+          if (libres.length >= 2) {
+            const c = libres[(Math.random() * libres.length) | 0];
+            m.rivales.push({ c, x: CARRILES[c] - 2 + Math.random() * 4, y: -18, v: VEL_CARRIL[c], p: RIVALES[(Math.random() * RIVALES.length) | 0] });
+          }
+          m.generar = 34 + Math.random() * 40 - m.vel * 3;
+        }
+        for (const r of m.rivales) r.y += (m.vel - r.v) * dt;
+        m.rivales = m.rivales.filter(r => r.y < alto + 20);
+        return m.rivales.some(r => Math.abs(r.x - m.jugador.x) < 9 && Math.abs(r.y - m.jugador.y) < 14);
+      },
+      dibujar(ctx) {
+        ctx.fillStyle = '#0b0d0c'; ctx.fillRect(0, 0, W, alto);
+        ctx.fillStyle = '#151917'; ctx.fillRect(BORDE, 0, W - BORDE * 2, alto);
+        ctx.fillStyle = '#3ddc84'; ctx.fillRect(BORDE, 0, 1, alto); ctx.fillRect(W - BORDE - 1, 0, 1, alto);
+        ctx.fillStyle = '#2a302c';
+        for (const lx of [BORDE + 34, BORDE + 69]) for (let y = (m.raya % 16) - 16; y < alto; y += 16) ctx.fillRect(lx, y, 1, 8);
+        ctx.font = '6px monospace';
+        for (const g of m.lluvia) {
+          ctx.fillStyle = 'rgba(61,220,132,.8)'; ctx.fillText(CHARS[(g.y | 0) % CHARS.length], g.x, g.y);
+          ctx.fillStyle = 'rgba(61,220,132,.3)'; ctx.fillText(CHARS[((g.y | 0) + 3) % CHARS.length], g.x, g.y - 7);
+        }
+        for (const r of m.rivales) ctx.drawImage(sprites[r.p], Math.round(r.x), Math.round(r.y));
+        if (m.jugador) ctx.drawImage(sprites.oni, Math.round(m.jugador.x), Math.round(m.jugador.y));
+        if (m.choque > 0) {
+          ctx.fillStyle = `rgba(224,48,58,${Math.min(0.55, m.choque / 40)})`; ctx.fillRect(0, 0, W, alto);
+          ctx.fillStyle = '#ffcf4a';
+          const cx = m.jugador.x + 5, cy = m.jugador.y + 2;
+          for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, d = 6 + (40 - m.choque) / 3; ctx.fillRect(Math.round(cx + Math.cos(a) * d), Math.round(cy + Math.sin(a) * d), 2, 2); }
+        }
+      }
+    };
+    m.reiniciar();
+    return m;
+  }
 
+  // ---------- Partida ----------
+  let abierto = null;
   function abrir() {
     if (abierto) return;
-    for (const k in PALETAS) sprites[k] ||= hacerSprite(PALETAS[k]);
+    preparar();
     let record = 0;
     try { record = +localStorage.getItem('oni-carrera-record') || 0; } catch (e) {}
-
     const capa = document.createElement('div');
     capa.className = 'juego';
     capa.setAttribute('role', 'dialog');
@@ -58,104 +99,52 @@
       <div class="j-tactil" aria-hidden="true"><button type="button" data-d="-1">${ICONOS.anterior}</button><button type="button" data-d="1">${ICONOS.siguiente}</button></div>`;
     document.body.appendChild(capa);
     document.body.classList.add('jugando');
-    const cv = capa.querySelector('canvas'), ctx = cv.getContext('2d');
+    const ctx = capa.querySelector('canvas').getContext('2d');
     const msg = capa.querySelector('.j-msg'), dist = capa.querySelector('.j-dist'), rec = capa.querySelector('.j-rec');
-    ctx.imageSmoothingEnabled = false;
-
-    const chars = 'アイウエオカキクケコ01ONI<>/';
-    const lluvia = [...Array(8)].map((_, i) => ({ x: i < 4 ? 3 + i * 6 : W - BORDE + 3 + (i - 4) * 6, y: Math.random() * H, v: 0.6 + Math.random() }));
-    let estado = 'listo', jugador, rivales, vel, recorrido, raya, giro = 0, ultimoT = 0, raf = 0, generar = 0;
-
-    function reiniciar() {
-      jugador = { x: W / 2 - 5, y: H - 30 };
-      rivales = []; vel = 1.6; recorrido = 0; raya = 0; generar = 40;
-    }
-    function mensaje(t) { msg.textContent = t; msg.hidden = !t; }
-
-    function pintarCoche(spr, x, y) { ctx.drawImage(spr, Math.round(x), Math.round(y)); }
-
-    function dibujar() {
-      ctx.fillStyle = '#0b0d0c'; ctx.fillRect(0, 0, W, H);
-      ctx.fillStyle = '#151917'; ctx.fillRect(BORDE, 0, W - BORDE * 2, H);
-      ctx.fillStyle = '#3ddc84'; ctx.fillRect(BORDE, 0, 1, H); ctx.fillRect(W - BORDE - 1, 0, 1, H);
-      ctx.fillStyle = '#2a302c';
-      for (const lx of [BORDE + 34, BORDE + 69]) for (let y = (raya % 16) - 16; y < H; y += 16) ctx.fillRect(lx, y, 1, 8);
-      ctx.font = '6px monospace';
-      for (const g of lluvia) {
-        ctx.fillStyle = 'rgba(61,220,132,.8)'; ctx.fillText(chars[(g.y | 0) % chars.length], g.x, g.y);
-        ctx.fillStyle = 'rgba(61,220,132,.3)'; ctx.fillText(chars[((g.y | 0) + 3) % chars.length], g.x, g.y - 7);
-      }
-      for (const r of rivales) pintarCoche(sprites[r.p], r.x, r.y);
-      if (jugador) pintarCoche(sprites.oni, jugador.x, jugador.y);
-    }
+    const m = motor();
+    let estado = 'listo', ultimoT = 0, raf = 0;
+    const mensaje = t => { msg.textContent = t; msg.hidden = !t; };
 
     function paso(t) {
       raf = requestAnimationFrame(paso);
       const dt = Math.min(2, (t - (ultimoT || t)) / 16.7); ultimoT = t;
-      for (const g of lluvia) { g.y += g.v * dt * (estado === 'jugando' ? 1 + vel / 2 : 0.6); if (g.y > H + 8) g.y = -4; }
-      if (estado === 'jugando') {
-        vel = Math.min(5, vel + 0.0009 * dt);
-        recorrido += vel * dt * 0.5; raya += vel * dt;
-        jugador.x = Math.max(BORDE + 2, Math.min(W - BORDE - 12, jugador.x + giro * (1.4 + vel * 0.25) * dt));
-        generar -= vel * dt;
-        if (generar <= 0) {
-          // Cada carril tiene su propia velocidad: los rivales de un carril nunca se alcanzan entre sí.
-          const carriles = [BORDE + 12, BORDE + 47, BORDE + 82], velCarril = [1.0, 0.65, 0.3];
-          // Solo aparece un rival si, tras ponerlo, queda al menos un carril libre arriba: nunca hay muros imposibles.
-          const libres = [0, 1, 2].filter(c => !rivales.some(r => r.c === c && r.y < 40));
-          if (libres.length >= 2) {
-            const c = libres[(Math.random() * libres.length) | 0];
-            rivales.push({ c, x: carriles[c] - 2 + Math.random() * 4, y: -18, v: velCarril[c], p: RIVALES[(Math.random() * RIVALES.length) | 0] });
-          }
-          generar = 34 + Math.random() * 40 - vel * 3;
-        }
-        for (const r of rivales) r.y += (vel - r.v) * dt;
-        rivales = rivales.filter(r => r.y < H + 20);
-        for (const r of rivales) {
-          if (Math.abs(r.x - jugador.x) < 9 && Math.abs(r.y - jugador.y) < 14) { fin(); break; }
-        }
-        dist.textContent = `${recorrido | 0} m`;
-      }
-      dibujar();
+      if (m.choque > 0) m.choque = Math.max(0, m.choque - dt);
+      if (m.avanzar(dt, estado === 'jugando')) fin();
+      if (estado === 'jugando') dist.textContent = `${m.recorrido | 0} m`;
+      m.dibujar(ctx);
     }
-
-    function empezar() { reiniciar(); estado = 'jugando'; mensaje(''); }
+    function empezar() { m.reiniciar(); estado = 'jugando'; mensaje(''); }
     function fin() {
-      estado = 'fin';
-      const m = recorrido | 0;
-      if (m > record) { record = m; try { localStorage.setItem('oni-carrera-record', m); } catch (e) {} rec.textContent = `Récord ${m} m`; }
-      mensaje(`Choque a ${m} m. Espacio o toca la pista para reintentar.`);
+      estado = 'fin'; m.choque = 40;
+      const d = m.recorrido | 0;
+      if (d > record) { record = d; try { localStorage.setItem('oni-carrera-record', d); } catch (e) {} rec.textContent = `Récord ${d} m`; }
+      mensaje(`Choque a ${d} m. Espacio o toca la pista para reintentar.`);
     }
     function pausar(v) {
       if (v && estado === 'jugando') { estado = 'pausa'; mensaje('Pausa. Pulsa P o toca la pista para seguir.'); }
       else if (!v && estado === 'pausa') { estado = 'jugando'; mensaje(''); }
     }
-
     function teclas(e) {
       const k = e.key;
       if (k === 'Escape') { e.preventDefault(); cerrar(); return; }
-      if (k === 'ArrowLeft' || k === 'a' || k === 'A') { giro = -1; e.preventDefault(); }
-      else if (k === 'ArrowRight' || k === 'd' || k === 'D') { giro = 1; e.preventDefault(); }
+      if (k === 'ArrowLeft' || k === 'a' || k === 'A') { m.giro = -1; e.preventDefault(); }
+      else if (k === 'ArrowRight' || k === 'd' || k === 'D') { m.giro = 1; e.preventDefault(); }
       else if (k === ' ' || k === 'Enter') { e.preventDefault(); if (estado === 'listo' || estado === 'fin') empezar(); else if (estado === 'pausa') pausar(false); }
       else if (k === 'p' || k === 'P') pausar(estado === 'jugando');
     }
     function soltar(e) {
-      if ((['ArrowLeft', 'a', 'A'].includes(e.key) && giro < 0) || (['ArrowRight', 'd', 'D'].includes(e.key) && giro > 0)) giro = 0;
+      if ((['ArrowLeft', 'a', 'A'].includes(e.key) && m.giro < 0) || (['ArrowRight', 'd', 'D'].includes(e.key) && m.giro > 0)) m.giro = 0;
     }
     const oculto = () => document.hidden && pausar(true);
-
     capa.addEventListener('click', e => {
       if (e.target.closest('[data-a=salir]')) cerrar();
-      else if (e.target.closest('.j-pista')) {
-        if (estado === 'listo' || estado === 'fin') empezar(); else if (estado === 'pausa') pausar(false);
-      }
+      else if (e.target.closest('.j-pista')) { if (estado === 'listo' || estado === 'fin') empezar(); else if (estado === 'pausa') pausar(false); }
     });
     for (const b of capa.querySelectorAll('.j-tactil button')) {
       const d = +b.dataset.d;
-      b.addEventListener('pointerdown', e => { e.preventDefault(); giro = d; if (estado === 'listo' || estado === 'fin') empezar(); });
-      for (const ev of ['pointerup', 'pointerleave', 'pointercancel']) b.addEventListener(ev, () => { if (giro === d) giro = 0; });
+      b.addEventListener('pointerdown', e => { e.preventDefault(); m.giro = d; if (estado === 'listo' || estado === 'fin') empezar(); });
+      for (const ev of ['pointerup', 'pointerleave', 'pointercancel']) b.addEventListener(ev, () => { if (m.giro === d) m.giro = 0; });
     }
-
     function cerrar() {
       cancelAnimationFrame(raf);
       document.removeEventListener('keydown', teclas);
@@ -164,17 +153,75 @@
       capa.remove();
       document.body.classList.remove('jugando');
       abierto = null;
+      window.Carrera._alCerrar && window.Carrera._alCerrar();
     }
-
     document.addEventListener('keydown', teclas);
     document.addEventListener('keyup', soltar);
     document.addEventListener('visibilitychange', oculto);
-    reiniciar();
     mensaje('Esquiva el tráfico. ← → para moverte, Espacio para empezar.');
     raf = requestAnimationFrame(paso);
     capa.querySelector('[data-a=salir]').focus({ preventScroll: true });
     abierto = { cerrar };
   }
 
-  window.Carrera = { abrir };
+  // ---------- Bucle animado (demo) ----------
+  // Dibuja la pista girada en horizontal sobre un lienzo apaisado. Conduce solo,
+  // esquiva unos segundos, choca, muestra el choque y vuelve a empezar.
+  function demo(lienzo) {
+    preparar();
+    const LARGO = 560;                                        // pista más larga para una franja apaisada
+    const fuera = document.createElement('canvas'); fuera.width = W; fuera.height = LARGO;
+    const fctx = fuera.getContext('2d');
+    const ctx = lienzo.getContext('2d');
+    lienzo.width = LARGO; lienzo.height = W - BORDE * 2 + 8;  // solo la calzada, sin arcenes completos
+    ctx.imageSmoothingEnabled = false;
+    const m = motor(LARGO);
+    let raf = 0, ultimoT = 0, activo = false, tiempo = 0, objetivo = 1, estado = 'conduce', espera = 0;
+    const duracion = () => 600 + Math.random() * 300;       // ~10–15 s antes de chocar
+    let limite = duracion();
+
+    function piloto() {
+      // Elige el carril con el rival más lejano por delante; al llegar el límite deja de esquivar.
+      if (tiempo > limite) { const r = m.rivales.find(r => r.y < m.jugador.y && r.y > m.jugador.y - 120); if (r) objetivo = r.c; }
+      else {
+        let mejor = objetivo, dist = -1;
+        for (let c = 0; c < 3; c++) {
+          const d = Math.min(...m.rivales.filter(r => r.c === c && r.y < m.jugador.y + 14).map(r => m.jugador.y - r.y), 999);
+          if (d > dist + 20) { dist = d; mejor = c; }
+        }
+        objetivo = mejor;
+      }
+      const dx = CARRILES[objetivo] - m.jugador.x;
+      m.giro = Math.abs(dx) < 1.5 ? 0 : Math.sign(dx);
+    }
+    function pintar() {
+      m.dibujar(fctx);
+      ctx.save();
+      ctx.translate(lienzo.width, 0); ctx.rotate(Math.PI / 2);   // la pista avanza de izquierda a derecha
+      ctx.drawImage(fuera, -(BORDE - 4), 0);
+      ctx.restore();
+    }
+    function paso(t) {
+      raf = requestAnimationFrame(paso);
+      const dt = Math.min(2, (t - (ultimoT || t)) / 16.7); ultimoT = t;
+      if (estado === 'conduce') {
+        tiempo += dt; piloto();
+        if (m.avanzar(dt, true)) { estado = 'choque'; m.choque = 40; espera = 70; }
+      } else {
+        m.avanzar(dt, false);
+        m.choque = Math.max(0, m.choque - dt);
+        if ((espera -= dt) <= 0) { m.reiniciar(); tiempo = 0; limite = duracion(); estado = 'conduce'; }
+      }
+      pintar();
+    }
+    m.avanzar(1, true); pintar();
+    return {
+      activar(v) {
+        if (v === activo) return; activo = v;
+        if (v) { ultimoT = 0; raf = requestAnimationFrame(paso); } else { cancelAnimationFrame(raf); raf = 0; }
+      }
+    };
+  }
+
+  window.Carrera = { abrir, demo };
 })();

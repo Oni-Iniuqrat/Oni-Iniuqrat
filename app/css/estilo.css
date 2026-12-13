@@ -32,7 +32,7 @@ main{max-width:1180px;margin:auto;padding:clamp(20px,4vw,40px) clamp(16px,4vw,40
 .lluvia{position:absolute;inset:0 0 auto 0;height:100%;pointer-events:none;opacity:.35;mix-blend-mode:screen}
 .heroe h1{font:700 clamp(40px,7vw,72px)/1.02 var(--mono);margin:0 0 10px;letter-spacing:-.02em}
 .heroe h1 span{color:var(--acento)}
-.lema{font-family:var(--mono);color:var(--acento);margin:0 0 14px}
+.heroe .lema{font-family:var(--mono);color:var(--acento);margin:0;font-size:clamp(15px,1.6vw,18px);line-height:1.5}
 .heroe p{color:var(--texto2);margin:0;max-width:46ch}
 
 .tarjetas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px}
@@ -153,3 +153,10 @@ body.jugando{overflow:hidden}
 .j-tactil svg{width:28px;height:28px}
 @media (pointer:coarse){.j-tactil{display:flex}}
 .sorpresa .jugar{margin-top:6px;font:600 14px var(--mono);color:#0b0d0c;background:var(--acento);border:0;min-height:40px}
+
+/* Bucle animado de la pista, entre el lema y Explorar */
+.bucle{display:block;width:100%;padding:0;margin:-24px 0 40px;border:1px solid var(--borde);border-radius:12px;overflow:hidden;background:#151917;cursor:pointer;min-height:0;position:relative}
+.bucle canvas{display:block;width:100%;height:auto;image-rendering:pixelated}
+.bucle:hover,.bucle:focus-visible{border-color:var(--acento)}
+.bucle[data-tip]::after{content:attr(data-tip);position:absolute;right:10px;bottom:10px;background:#000;color:var(--texto);border:1px solid var(--borde);font:13px system-ui,sans-serif;padding:5px 8px;border-radius:5px;opacity:0;transition:opacity .15s .3s;pointer-events:none}
+.bucle:hover::after,.bucle:focus-visible::after{opacity:1}

@@ -7,6 +7,7 @@ Todo se edita desde GitHub, sin instalar nada: abre el archivo, pulsa el lápiz 
 | Quiero cambiar… | Archivo |
 |---|---|
 | Mi presentación, intereses y líneas de investigación | `content/identidad/perfil.md` |
+| El lema de la portada | `content/identidad/perfil.md` → línea `lema:` |
 | Qué secciones se ven, su orden y sus títulos | `config/site.json` → `secciones` |
 | Colores del tema y de la capa del avatar | `config/site.json` → `tema` |
 | Frases y mensaje secreto del easter egg | `config/site.json` → `easter_eggs` |
@@ -55,6 +56,7 @@ Si editas archivos de `app/`, sube el número `?v=` en `index.html` (por ejemplo
 ## Atajos
 
 - Escribe **oni** en el sitio para llamar al easter egg.
+- Pulsa a Oni cuando asome, o la pista animada de la portada, para jugar a Carrera digital.
 - Escribe **turbo** para jugar a Carrera digital (← → para moverte, Espacio para empezar, P para pausar). El código se cambia en `config/site.json` → `easter_eggs.codigo_juego`.
 - En el modo presentar: ← → para moverte, **Esc** para salir.
 - Enlace directo a la presentación: `https://oni-iniuqrat.github.io/Oni-Iniuqrat/#presentar`

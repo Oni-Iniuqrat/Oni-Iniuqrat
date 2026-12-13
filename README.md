@@ -5,9 +5,7 @@
 
 # Oni
 
-**Tecnología · Academia · Gaming**
-
-Exploración, aprendizaje, investigación y evolución.
+**Tecnología · Academia · Gaming - Exploración - Aprendizaje, Investigación - Evolución**
 
 [Explorar la plataforma](https://oni-iniuqrat.github.io/Oni-Iniuqrat/) · [Ver presentación](https://oni-iniuqrat.github.io/Oni-Iniuqrat/#presentar)
 
@@ -17,9 +15,9 @@ Exploración, aprendizaje, investigación y evolución.
 
 ### Evolution Log
 
+- **2026-12-13** · Lema completo en la portada, bucle animado de la pista y Oni (easter egg) abre el juego al pulsarlo.
 - **2026-12-13** · Carrera digital: minijuego retro original en vista cenital, desbloqueable desde el easter egg o escribiendo «turbo».
 - **2026-12-13** · Revisión final: icono de pestaña y guía de edición (`docs/guia-edicion.md`).
-- **2026-12-13** · README automático: la portada del perfil se genera desde `config/` y `content/` con cada cambio.
 
 <sub>[Historial completo](docs/evolution-log.md)</sub>
 
