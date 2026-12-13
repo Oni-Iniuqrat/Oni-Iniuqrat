@@ -25,8 +25,11 @@
   try { const g = localStorage.getItem('oni-anim'); if (g !== null) anim = g === '1'; } catch (e) {}
   function aplicarAnim() {
     raiz.classList.toggle('sin-anim', !anim);
+    const etiqueta = anim ? 'Pausar animaciones' : 'Activar animaciones';
     btnAnim.setAttribute('aria-pressed', anim);
-    btnAnim.textContent = 'Animaciones: ' + (anim ? 'sí' : 'no');
+    btnAnim.setAttribute('aria-label', etiqueta);
+    btnAnim.dataset.tip = etiqueta;
+    btnAnim.innerHTML = anim ? ICONOS.pausa : ICONOS.play;
     lluvia.activar(anim);
   }
   btnAnim.addEventListener('click', () => { anim = !anim; try { localStorage.setItem('oni-anim', anim ? '1' : '0'); } catch (e) {} aplicarAnim(); });
@@ -135,6 +138,23 @@
       activar(v) { activo = v; v ? iniciar() : parar(); }
     };
   })();
+
+  // Modo presentar: mismos datos que explorar.
+  const btnPres = $('#btn-presentar');
+  btnPres.innerHTML = ICONOS.presentar;
+  async function presentar() {
+    let perfil = { datos: {} };
+    const sp = (config.secciones || []).find(s => s.id === 'portada');
+    if (sp) try { perfil = await fuente(sp); } catch (e) {}
+    lluvia.activar(false);
+    await window.Presentar.abrir({
+      config, texto, fuente, secciones,
+      nombre: perfil.datos.pseudonimo || config.identidad?.pseudonimo || 'Oni',
+      lema: perfil.datos.lema || '',
+      alCerrar: () => { lluvia.activar(anim); btnPres.focus(); }
+    });
+  }
+  btnPres.addEventListener('click', presentar);
 
   addEventListener('hashchange', ruta);
   aplicarAnim();

@@ -1,0 +1,11 @@
+{
+  "titulo": "Oni · Presentación",
+  "descripcion": "Presentación general: identidad, perfil y evolución.",
+  "diapositivas": [
+    { "tipo": "portada" },
+    { "seccion": "perfil" },
+    { "seccion": "evolution-log" },
+    { "seccion": "objetivos" },
+    { "tipo": "cierre", "texto": "Gracias por ver." }
+  ]
+}
