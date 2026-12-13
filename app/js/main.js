@@ -102,6 +102,7 @@
   async function ruta() {
     const id = decodeURIComponent(location.hash.slice(1)) || 'inicio';
     if (id === 'contenido') return;
+    if (id === 'presentar') { history.replaceState(null, '', location.pathname); await inicio(); presentar(); return; }
     const s = secciones.find(x => x.id === id);
     for (const a of menu.children) {
       if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
