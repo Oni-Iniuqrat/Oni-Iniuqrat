@@ -2,3 +2,4 @@
 
 - **2026-12-12** · Nace la plataforma: estructura inicial, identidad y avatar.
 - **2026-12-13** · Modo explorar: portada con avatar de capa adaptable, tarjetas y secciones leídas desde `config/` y `content/`.
+- **2026-12-13** · Modo presentar: diapositivas 16:9 desde los mismos `.md`, con teclado, progreso, pantalla completa y transiciones desactivables.

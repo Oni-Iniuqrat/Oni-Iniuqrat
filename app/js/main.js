@@ -136,6 +136,22 @@
     };
   })();
 
+  // Modo presentar: mismos datos que explorar.
+  const btnPres = $('#btn-presentar');
+  async function presentar() {
+    let perfil = { datos: {} };
+    const sp = (config.secciones || []).find(s => s.id === 'portada');
+    if (sp) try { perfil = await fuente(sp); } catch (e) {}
+    lluvia.activar(false);
+    await window.Presentar.abrir({
+      config, texto, fuente, secciones,
+      nombre: perfil.datos.pseudonimo || config.identidad?.pseudonimo || 'Oni',
+      lema: perfil.datos.lema || '',
+      alCerrar: () => { lluvia.activar(anim); btnPres.focus(); }
+    });
+  }
+  btnPres.addEventListener('click', presentar);
+
   addEventListener('hashchange', ruta);
   aplicarAnim();
   await ruta();

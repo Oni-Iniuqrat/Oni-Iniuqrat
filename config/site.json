@@ -20,14 +20,55 @@
     "respetar_movimiento_reducido": true,
     "easter_eggs": true
   },
+  "presentacion_principal": "presentaciones/principal.json",
   "secciones": [
-    { "id": "portada", "titulo": "Portada", "fuente": "content/identidad/perfil.md", "visible": true },
-    { "id": "perfil", "titulo": "Perfil e intereses", "fuente": "content/identidad/perfil.md", "visible": true },
-    { "id": "investigacion", "titulo": "Líneas de investigación", "fuente": "content/investigacion/", "visible": false },
-    { "id": "proyectos", "titulo": "Proyectos destacados", "fuente": "content/proyectos/", "visible": false },
-    { "id": "github", "titulo": "Actividad de GitHub", "fuente": "content/github/stats.json", "visible": false },
-    { "id": "referencias", "titulo": "Referencias", "fuente": "content/referencias/", "visible": false },
-    { "id": "evolution-log", "titulo": "Evolution Log", "fuente": "docs/evolution-log.md", "visible": true },
-    { "id": "objetivos", "titulo": "Próximos objetivos", "fuente": "docs/pendientes.md", "visible": true }
+    {
+      "id": "portada",
+      "titulo": "Portada",
+      "fuente": "content/identidad/perfil.md",
+      "visible": true
+    },
+    {
+      "id": "perfil",
+      "titulo": "Perfil e intereses",
+      "fuente": "content/identidad/perfil.md",
+      "visible": true
+    },
+    {
+      "id": "investigacion",
+      "titulo": "Líneas de investigación",
+      "fuente": "content/investigacion/",
+      "visible": false
+    },
+    {
+      "id": "proyectos",
+      "titulo": "Proyectos destacados",
+      "fuente": "content/proyectos/",
+      "visible": false
+    },
+    {
+      "id": "github",
+      "titulo": "Actividad de GitHub",
+      "fuente": "content/github/stats.json",
+      "visible": false
+    },
+    {
+      "id": "referencias",
+      "titulo": "Referencias",
+      "fuente": "content/referencias/",
+      "visible": false
+    },
+    {
+      "id": "evolution-log",
+      "titulo": "Evolution Log",
+      "fuente": "docs/evolution-log.md",
+      "visible": true
+    },
+    {
+      "id": "objetivos",
+      "titulo": "Próximos objetivos",
+      "fuente": "docs/pendientes.md",
+      "visible": true
+    }
   ]
 }

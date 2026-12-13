@@ -1,7 +1,7 @@
 # Pendientes
 
 - [x] Etapa 2: modo explorar (dashboard, tarjetas, secciones configurables).
-- [ ] Etapa 3: modo presentar (16:9, teclado, progreso).
+- [x] Etapa 3: modo presentar (16:9, teclado, progreso).
 - [ ] Etapa 4: datos y gráficos de GitHub.
 - [ ] Etapa 5: generador del README desde `content/` y `config/`.
 - [ ] Etapa 6: ambientación (Matrix, pixel art, easter egg).
