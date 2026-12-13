@@ -1,0 +1,142 @@
+(async function () {
+  const $ = s => document.querySelector(s);
+  const main = $('#contenido'), menu = $('#menu'), raiz = document.documentElement;
+  const { render, frontMatter, esc } = window.MD;
+
+  async function texto(ruta) {
+    const r = await fetch(ruta, { cache: 'no-cache' });
+    if (!r.ok) throw new Error(ruta + ': ' + r.status);
+    return r.text();
+  }
+
+  let config;
+  try { config = JSON.parse(await texto('config/site.json')); }
+  catch (e) { main.innerHTML = '<p class="aviso">No se pudo cargar la configuración.</p>'; console.error(e); return; }
+
+  // Tema desde la configuración
+  const t = config.tema || {};
+  const vars = { fondo: '--fondo', panel: '--panel', texto: '--texto', texto_secundario: '--texto2', acento: '--acento', capa_avatar: '--capa' };
+  for (const k in vars) if (/^#[0-9a-f]{3,8}$/i.test(t[k] || '')) raiz.style.setProperty(vars[k], t[k]);
+
+  // Preferencia de animaciones
+  const btnAnim = $('#btn-anim');
+  const reducido = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let anim = config.preferencias?.animaciones !== false && !reducido;
+  try { const g = localStorage.getItem('oni-anim'); if (g !== null) anim = g === '1'; } catch (e) {}
+  function aplicarAnim() {
+    raiz.classList.toggle('sin-anim', !anim);
+    btnAnim.setAttribute('aria-pressed', anim);
+    btnAnim.textContent = 'Animaciones: ' + (anim ? 'sí' : 'no');
+    lluvia.activar(anim);
+  }
+  btnAnim.addEventListener('click', () => { anim = !anim; try { localStorage.setItem('oni-anim', anim ? '1' : '0'); } catch (e) {} aplicarAnim(); });
+
+  const secciones = (config.secciones || []).filter(s => s.visible && s.id !== 'portada');
+  const cache = {};
+  async function fuente(s) {
+    if (cache[s.id]) return cache[s.id];
+    let res;
+    if (s.fuente.endsWith('.md')) res = frontMatter(await texto(s.fuente));
+    else if (s.fuente.endsWith('.json')) res = { json: JSON.parse(await texto(s.fuente)) };
+    else res = { carpeta: true };
+    return (cache[s.id] = res);
+  }
+  function resumen(cuerpo) {
+    const p = cuerpo.replace(/<!--[\s\S]*?-->/g, '').split(/\r?\n/).map(l => l.trim())
+      .find(l => l && !/^(#|\||-{3})/.test(l) && !/^[-*]\s+\[x\]/i.test(l));
+    return p ? p.replace(/^[-*]\s+(\[.\]\s+)?/, '').replace(/[*`]/g, '').slice(0, 120) : 'En construcción.';
+  }
+
+  menu.innerHTML = secciones.map(s => `<a href="#${esc(s.id)}">${esc(s.titulo)}</a>`).join('');
+
+  async function inicio() {
+    let perfil = { datos: {}, cuerpo: '' };
+    const sp = (config.secciones || []).find(s => s.id === 'portada');
+    if (sp) try { perfil = await fuente(sp); } catch (e) { console.error(e); }
+    const id = config.identidad || {};
+    const nombre = perfil.datos.pseudonimo || id.pseudonimo || 'Oni';
+    const lema = perfil.datos.lema || '';
+    const tarjetas = await Promise.all(secciones.map(async s => {
+      let r = 'En construcción.';
+      try { const f = await fuente(s); if (f.cuerpo) r = resumen(f.cuerpo); } catch (e) {}
+      return `<a class="tarjeta" href="#${esc(s.id)}"><h2>${esc(s.titulo)}</h2><p>${esc(r)}</p></a>`;
+    }));
+    main.innerHTML = `
+      <section class="heroe">
+        <div class="avatar">
+          <img src="assets/avatar/avatar-base.webp" alt="Avatar de ${esc(nombre)}: figura encapuchada con máscara y una rosa roja bajo la luna llena" width="1200" height="675">
+          <div class="tinte"></div>
+          <canvas class="lluvia" aria-hidden="true"></canvas>
+        </div>
+        <div>
+          <h1><span>&gt;</span> ${esc(nombre)}</h1>
+          ${lema ? `<p class="lema">${esc(lema)}</p>` : ''}
+          <p>${esc(resumen(perfil.cuerpo.replace(/^#.*$/m, '')))}</p>
+        </div>
+      </section>
+      <h2 class="titulo-bloque">Explorar</h2>
+      <div class="tarjetas">${tarjetas.join('')}</div>`;
+    lluvia.montar(main.querySelector('.lluvia'));
+  }
+
+  async function seccion(s) {
+    lluvia.montar(null);
+    main.innerHTML = '<p class="cargando">Cargando…</p>';
+    let html;
+    try {
+      const f = await fuente(s);
+      if (f.cuerpo !== undefined) {
+        html = render(f.cuerpo);
+        if (!/<h1>/.test(html)) html = `<h1>${esc(s.titulo)}</h1>` + html;
+      } else html = `<h1>${esc(s.titulo)}</h1><p class="vacio">En construcción. Aún no hay contenido publicado en esta sección.</p>`;
+    } catch (e) {
+      console.error(e);
+      html = `<h1>${esc(s.titulo)}</h1><p class="vacio">No se pudo cargar esta sección.</p>`;
+    }
+    main.innerHTML = `<article class="seccion"><a class="volver" href="#inicio">← Inicio</a>${html}</article>`;
+  }
+
+  async function ruta() {
+    const id = decodeURIComponent(location.hash.slice(1)) || 'inicio';
+    if (id === 'contenido') return;
+    const s = secciones.find(x => x.id === id);
+    for (const a of menu.children) {
+      if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    }
+    if (s) await seccion(s); else await inicio();
+    if (s) { main.focus({ preventScroll: true }); scrollTo(0, 0); }
+  }
+
+  // Lluvia digital: solo sobre el avatar, nunca detrás del texto.
+  const lluvia = (() => {
+    let cv, ctx, cols, raf, activo = false, ultimo = 0;
+    const chars = 'アイウエオカキクケコサシスセソ01ONI<>/';
+    function medir() {
+      if (!cv) return;
+      cv.width = cv.clientWidth; cv.height = cv.clientHeight;
+      cols = Array(Math.ceil(cv.width / 14)).fill(0).map(() => Math.random() * -50);
+    }
+    function paso(t) {
+      raf = requestAnimationFrame(paso);
+      if (t - ultimo < 60) return; ultimo = t;
+      ctx.fillStyle = 'rgba(0,0,0,0.12)'; ctx.fillRect(0, 0, cv.width, cv.height);
+      ctx.fillStyle = getComputedStyle(raiz).getPropertyValue('--acento') || '#3ddc84';
+      ctx.font = '13px monospace';
+      cols.forEach((y, i) => {
+        ctx.fillText(chars[(Math.random() * chars.length) | 0], i * 14, y * 14);
+        cols[i] = y * 14 > cv.height && Math.random() > 0.97 ? 0 : y + 1;
+      });
+    }
+    function parar() { cancelAnimationFrame(raf); raf = 0; if (ctx) ctx.clearRect(0, 0, cv.width, cv.height); }
+    function iniciar() { if (cv && activo && !raf) { medir(); raf = requestAnimationFrame(paso); } }
+    addEventListener('resize', medir);
+    return {
+      montar(c) { parar(); cv = c; ctx = c && c.getContext('2d'); iniciar(); },
+      activar(v) { activo = v; v ? iniciar() : parar(); }
+    };
+  })();
+
+  addEventListener('hashchange', ruta);
+  aplicarAnim();
+  await ruta();
+})();
