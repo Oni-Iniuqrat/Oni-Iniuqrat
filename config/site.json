@@ -17,8 +17,7 @@
   },
   "preferencias": {
     "animaciones": true,
-    "respetar_movimiento_reducido": true,
-    "easter_eggs": true
+    "respetar_movimiento_reducido": true
   },
   "presentacion_principal": "presentaciones/principal.json",
   "secciones": [
@@ -70,5 +69,21 @@
       "fuente": "docs/pendientes.md",
       "visible": true
     }
-  ]
+  ],
+  "easter_eggs": {
+    "activo": true,
+    "sprite": "assets/animaciones/oni-pixel.png",
+    "probabilidad_al_navegar": 0.2,
+    "espera_minima_segundos": 90,
+    "codigo_secreto": "oni",
+    "frases": [
+      "¡Oni!",
+      "Sigue explorando…",
+      "Aquí no hay nada… ¿o sí?"
+    ],
+    "secreto": {
+      "titulo": "Has encontrado a Oni",
+      "texto": "Escribe «oni» en cualquier momento para volver a llamarlo."
+    }
+  }
 }

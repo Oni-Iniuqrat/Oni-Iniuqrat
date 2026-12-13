@@ -111,3 +111,18 @@ body.presentando>:not(.presentar){visibility:hidden}
 .controles .ico[data-tip]::after{top:auto;bottom:calc(100% + 6px);right:auto;left:50%;transform:translateX(-50%)}
 .controles .ico[data-a=salir]::after{left:auto;right:0;transform:none}
 .ajustes{gap:4px}
+
+/* Easter egg: aparición breve en la esquina inferior derecha */
+.sorpresa{position:fixed;right:16px;bottom:0;z-index:15;display:flex;align-items:flex-end;gap:10px;pointer-events:none}
+.sorpresa>*{pointer-events:auto}
+.sorpresa .asoma{padding:0;border:2px solid var(--acento);border-bottom:0;border-radius:6px 6px 0 0;background:#000;min-height:0;line-height:0;animation:asoma 2.6s ease-in-out both}
+.sorpresa .asoma img{width:84px;height:84px;image-rendering:pixelated;display:block}
+.sorpresa .bocadillo{margin-bottom:60px;background:var(--panel);border:1px solid var(--acento);color:var(--texto);font:600 15px var(--mono);padding:8px 12px;border-radius:8px;max-width:240px;animation:bocadillo 2.6s ease-in-out both}
+.sorpresa.abierto .asoma,.sorpresa.abierto .bocadillo{animation:none;opacity:1;transform:none}
+.sorpresa.abierto .bocadillo{display:grid;gap:4px;font:15px/1.4 system-ui,sans-serif;position:relative;padding-right:48px}
+.sorpresa.abierto .bocadillo strong{color:var(--acento);font-family:var(--mono)}
+.sorpresa .cerrar-s{position:absolute;top:2px;right:2px}
+.sorpresa .cerrar-s::after{display:none}
+@keyframes asoma{0%{transform:translateY(100%)}12%,82%{transform:translateY(0)}100%{transform:translateY(100%)}}
+@keyframes bocadillo{0%,12%{opacity:0}20%,78%{opacity:1}90%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.sorpresa{display:none}}

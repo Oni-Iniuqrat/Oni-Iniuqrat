@@ -9,6 +9,8 @@
     siguiente: s('<path d="M9 6l6 6-6 6"/>'),
     expandir: s('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>'),
     contraer: s('<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>'),
+    sorpresa: s('<path d="M6 20V10a6 6 0 0 1 12 0v10l-2-1.5-2 1.5-2-1.5-2 1.5-2-1.5z"/><circle cx="10" cy="10.5" r="1" fill="currentColor"/><circle cx="14" cy="10.5" r="1" fill="currentColor"/>'),
+    sorpresa_no: s('<path d="M6 20V10a6 6 0 0 1 12 0v10l-2-1.5-2 1.5-2-1.5-2 1.5-2-1.5z"/><path d="M4 4l16 16"/>'),
     cerrar: s('<path d="M6 6l12 12M18 6L6 18"/>')
   };
 })();
