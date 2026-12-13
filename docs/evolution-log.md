@@ -4,3 +4,4 @@
 - **2026-12-13** · Modo explorar: portada con avatar de capa adaptable, tarjetas y secciones leídas desde `config/` y `content/`.
 - **2026-12-13** · Modo presentar: diapositivas 16:9 desde los mismos `.md`, con teclado, progreso, pantalla completa y transiciones desactivables.
 - **2026-12-13** · Easter egg: Oni en pixel art asoma de vez en cuando; escribe «oni» para llamarlo. Desactivable.
+- **2026-12-13** · README automático: la portada del perfil se genera desde `config/` y `content/` con cada cambio.
