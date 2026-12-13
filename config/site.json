@@ -84,7 +84,8 @@
     ],
     "secreto": {
       "titulo": "Has encontrado a Oni",
-      "texto": "Escribe «oni» en cualquier momento para volver a llamarlo."
-    }
+      "texto": "Escribe «oni» para volver a llamarlo, o «turbo» para jugar."
+    },
+    "codigo_juego": "turbo"
   }
 }

@@ -6,3 +6,5 @@
 - **2026-12-13** · Easter egg: Oni en pixel art asoma de vez en cuando; escribe «oni» para llamarlo. Desactivable.
 - **2026-12-13** · README automático: la portada del perfil se genera desde `config/` y `content/` con cada cambio.
 - **2026-12-13** · Revisión final: icono de pestaña y guía de edición (`docs/guia-edicion.md`).
+- **2026-12-13** · Carrera digital: minijuego retro original en vista cenital, desbloqueable desde el easter egg o escribiendo «turbo».
+- **2026-12-13** · Lema completo en la portada, bucle animado de la pista y Oni (easter egg) abre el juego al pulsarlo.

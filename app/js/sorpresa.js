@@ -10,6 +10,7 @@
     nodo.classList.add('abierto');
     nodo.querySelector('.bocadillo').innerHTML =
       `<strong>${esc(s.titulo || '¡Encontrado!')}</strong><span>${esc(s.texto || '')}</span>` +
+      (window.Carrera ? `<button type="button" class="jugar">Jugar a Carrera digital</button>` : '') +
       `<button type="button" class="ico cerrar-s" aria-label="Cerrar" data-tip="Cerrar">${ICONOS.cerrar}</button>`;
     clearTimeout(timer);
     timer = setTimeout(quitar, 9000);
@@ -29,13 +30,14 @@
     nodo.setAttribute('role', 'status');
     nodo.innerHTML = `
       <div class="bocadillo">${esc(frase)}</div>
-      <button type="button" class="asoma" aria-label="Oni asoma. Pulsa para descubrir un secreto" data-tip="¿Un secreto?">
+      <button type="button" class="asoma" aria-label="Oni asoma. Pulsa para jugar a Carrera digital" data-tip="¿Jugamos?">
         <img src="${esc(cfg.sprite || 'assets/animaciones/oni-pixel.png')}" alt="" width="56" height="56">
       </button>`;
     document.body.appendChild(nodo);
     nodo.addEventListener('click', e => {
       if (e.target.closest('.cerrar-s')) quitar();
-      else if (e.target.closest('.asoma')) mostrarSecreto();
+      else if (e.target.closest('.jugar')) { quitar(); window.Carrera.abrir(); }
+      else if (e.target.closest('.asoma')) { if (window.Carrera) { quitar(); window.Carrera.abrir(); } else mostrarSecreto(); }
     });
     timer = setTimeout(quitar, 2600);
   }
@@ -44,10 +46,12 @@
     if (e.key === 'Escape' && nodo) { quitar(); return; }
     if (e.ctrlKey || e.metaKey || e.altKey || e.key.length !== 1) return;
     if (e.target.closest && e.target.closest('input, textarea, [contenteditable]')) return;
+    if (document.body.classList.contains('jugando')) return;
     const codigo = (cfg?.codigo_secreto || '').toLowerCase();
-    if (!codigo) return;
-    buffer = (buffer + e.key.toLowerCase()).slice(-codigo.length);
-    if (buffer === codigo) { buffer = ''; aparecer(true); }
+    const juego = (cfg?.codigo_juego || '').toLowerCase();
+    buffer = (buffer + e.key.toLowerCase()).slice(-12);
+    if (juego && window.Carrera && buffer.endsWith(juego) && !document.body.classList.contains('presentando')) { buffer = ''; quitar(); window.Carrera.abrir(); }
+    else if (codigo && buffer.endsWith(codigo)) { buffer = ''; aparecer(true); }
   }
 
   window.Sorpresa = {

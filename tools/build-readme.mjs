@@ -56,7 +56,7 @@ add('<!-- Archivo generado por tools/build-readme.mjs: edita config/ y content/,
   `<img src="${esc(avatar)}" alt="Avatar de ${esc(nombre)}: figura encapuchada con capa grafito, máscara y una rosa roja bajo la luna llena" width="100%">`, '',
   `# ${nombre}`, '');
 if (lema) add(`**${lema}**`, '');
-if (p.intro) add(p.intro, '');
+if (p.intro && !lema) add(p.intro, '');
 if (sitio) add(`[Explorar la plataforma](${sitio}) · [Ver presentación](${sitio}#presentar)`, '');
 add('</div>', '', '---', '');
 

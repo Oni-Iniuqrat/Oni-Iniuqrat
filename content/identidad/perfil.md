@@ -1,6 +1,6 @@
 ---
 pseudonimo: Oni
-lema: Tecnología · Academia · Gaming
+lema: Tecnología · Academia · Gaming - Exploración - Aprendizaje, Investigación - Evolución
 estado: borrador
 ---
 
