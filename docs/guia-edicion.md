@@ -55,5 +55,6 @@ Si editas archivos de `app/`, sube el número `?v=` en `index.html` (por ejemplo
 ## Atajos
 
 - Escribe **oni** en el sitio para llamar al easter egg.
+- Escribe **turbo** para jugar a Carrera digital (← → para moverte, Espacio para empezar, P para pausar). El código se cambia en `config/site.json` → `easter_eggs.codigo_juego`.
 - En el modo presentar: ← → para moverte, **Esc** para salir.
 - Enlace directo a la presentación: `https://oni-iniuqrat.github.io/Oni-Iniuqrat/#presentar`
