@@ -69,12 +69,12 @@
     capa.innerHTML = `
       <div class="escenario"><section class="diapo" aria-live="polite"></section></div>
       <div class="controles">
-        <button type="button" data-a="ant" aria-label="Diapositiva anterior">←</button>
+        <button type="button" class="ico" data-a="ant" aria-label="Anterior" data-tip="Anterior (←)">${ICONOS.anterior}</button>
         <span class="contador" aria-live="polite"></span>
-        <button type="button" data-a="sig" aria-label="Diapositiva siguiente">→</button>
+        <button type="button" class="ico" data-a="sig" aria-label="Siguiente" data-tip="Siguiente (→)">${ICONOS.siguiente}</button>
         <div class="progreso" aria-hidden="true"><i></i></div>
-        <button type="button" data-a="full">Pantalla completa</button>
-        <button type="button" data-a="salir">Salir (Esc)</button>
+        <button type="button" class="ico" data-a="full" aria-label="Pantalla completa" data-tip="Pantalla completa">${ICONOS.expandir}</button>
+        <button type="button" class="ico" data-a="salir" aria-label="Salir" data-tip="Salir (Esc)">${ICONOS.cerrar}</button>
       </div>`;
     document.body.appendChild(capa);
     document.body.classList.add('presentando');
@@ -94,6 +94,7 @@
     }
     function cerrar() {
       document.removeEventListener('keydown', teclas);
+      document.removeEventListener('fullscreenchange', alCambiarPantalla);
       if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
       capa.remove();
       document.body.classList.remove('presentando');
@@ -126,6 +127,14 @@
       const dx = e.clientX - x0; x0 = null;
       if (Math.abs(dx) > 60 && e.pointerType !== 'mouse') dx < 0 ? mostrar(i + 1, 1) : mostrar(i - 1, -1);
     });
+    const btnFull = capa.querySelector('[data-a=full]');
+    function alCambiarPantalla() {
+      const full = !!document.fullscreenElement;
+      const t = full ? 'Salir de pantalla completa' : 'Pantalla completa';
+      btnFull.innerHTML = full ? ICONOS.contraer : ICONOS.expandir;
+      btnFull.setAttribute('aria-label', t); btnFull.dataset.tip = t;
+    }
+    document.addEventListener('fullscreenchange', alCambiarPantalla);
     document.addEventListener('keydown', teclas);
     abierto = { cerrar };
     mostrar(0);

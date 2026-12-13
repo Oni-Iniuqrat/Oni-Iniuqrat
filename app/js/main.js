@@ -25,8 +25,11 @@
   try { const g = localStorage.getItem('oni-anim'); if (g !== null) anim = g === '1'; } catch (e) {}
   function aplicarAnim() {
     raiz.classList.toggle('sin-anim', !anim);
+    const etiqueta = anim ? 'Pausar animaciones' : 'Activar animaciones';
     btnAnim.setAttribute('aria-pressed', anim);
-    btnAnim.textContent = 'Animaciones: ' + (anim ? 'sí' : 'no');
+    btnAnim.setAttribute('aria-label', etiqueta);
+    btnAnim.dataset.tip = etiqueta;
+    btnAnim.innerHTML = anim ? ICONOS.pausa : ICONOS.play;
     lluvia.activar(anim);
   }
   btnAnim.addEventListener('click', () => { anim = !anim; try { localStorage.setItem('oni-anim', anim ? '1' : '0'); } catch (e) {} aplicarAnim(); });
@@ -138,6 +141,7 @@
 
   // Modo presentar: mismos datos que explorar.
   const btnPres = $('#btn-presentar');
+  btnPres.innerHTML = ICONOS.presentar;
   async function presentar() {
     let perfil = { datos: {} };
     const sp = (config.secciones || []).find(s => s.id === 'portada');

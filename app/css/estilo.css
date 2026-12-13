@@ -99,3 +99,15 @@ body.presentando>:not(.presentar){visibility:hidden}
 .entra-d{animation:entraD .35s ease-out}.entra-i{animation:entraI .35s ease-out}
 @keyframes entraD{from{opacity:0;transform:translateX(3%)}}
 @keyframes entraI{from{opacity:0;transform:translateX(-3%)}}
+
+/* Botones de icono con nombre breve al pasar el puntero o al enfocar */
+.ico{position:relative;width:44px;height:44px;padding:0;display:grid;place-items:center;background:transparent;border-color:transparent;color:var(--texto2)}
+.ico svg{width:20px;height:20px}
+.ico:hover,.ico:focus-visible{color:var(--acento);background:var(--panel);border-color:var(--borde)}
+.ico:disabled{color:var(--borde);background:transparent;border-color:transparent}
+.ico[data-tip]::after{content:attr(data-tip);position:absolute;top:calc(100% + 6px);right:0;background:#000;color:var(--texto);border:1px solid var(--borde);font:13px/1.3 system-ui,sans-serif;padding:5px 8px;border-radius:5px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .15s .3s;z-index:30}
+.ico[data-tip]:hover::after,.ico[data-tip]:focus-visible::after{opacity:1}
+.ico:disabled::after{display:none}
+.controles .ico[data-tip]::after{top:auto;bottom:calc(100% + 6px);right:auto;left:50%;transform:translateX(-50%)}
+.controles .ico[data-a=salir]::after{left:auto;right:0;transform:none}
+.ajustes{gap:4px}
