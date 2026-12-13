@@ -23,8 +23,9 @@
     quitar();
     const frases = cfg.frases?.length ? cfg.frases : ['¡Oni!'];
     const frase = frases[(Math.random() * frases.length) | 0];
+    const posiciones = ['abajo der', 'abajo izq', 'arriba der', 'arriba izq', 'centro der', 'centro izq'];
     nodo = document.createElement('div');
-    nodo.className = 'sorpresa';
+    nodo.className = 'sorpresa ' + posiciones[(Math.random() * posiciones.length) | 0];
     nodo.setAttribute('role', 'status');
     nodo.innerHTML = `
       <div class="bocadillo">${esc(frase)}</div>
