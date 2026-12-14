@@ -15,7 +15,7 @@
 
 ### Evolution Log
 
-- **2026-12-14** · Carrera digital sube de nivel cada 15 s (más velocidad); el juego completo queda solo en el easter egg.
+- **2026-12-14** · Carrera digital sube de nivel cada 15 s (más velocidad); alcantarillas, choque con el borde y coche arcoíris que protege 10 s; el juego completo queda solo en el easter egg.
 - **2026-12-13** · Lema completo en la portada, bucle animado de la pista y Oni (easter egg) abre el juego al pulsarlo.
 - **2026-12-13** · Carrera digital: minijuego retro original en vista cenital, desbloqueable desde el easter egg o escribiendo «turbo».
 

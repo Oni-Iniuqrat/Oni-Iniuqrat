@@ -26,19 +26,37 @@
       CAR.forEach((fila, y) => [...fila].forEach((ch, i) => { if (ch !== '.') { x.fillStyle = pal[ch]; x.fillRect(i, y, 1, 1); } }));
       sprites[k] = c;
     }
+    // Arcoíris: 12 variantes del coche con el tono girando, para animarlo.
+    if (!sprites.arco) sprites.arco = [...Array(12)].map((_, i) => {
+      const c = document.createElement('canvas'); c.width = 10; c.height = 16;
+      const x = c.getContext('2d');
+      CAR.forEach((fila, y) => {
+        const h = (i * 30 + y * 24) % 360;                    // franjas de colores que se desplazan
+        const pal = { a: `hsl(${h} 95% 60%)`, b: `hsl(${h} 85% 42%)`, c: '#ffffff', d: `hsl(${h} 80% 28%)`, r: '#ffffff', k: '#0b0d0c', e: '#ffffff' };
+        [...fila].forEach((ch, j) => { if (ch !== '.') { x.fillStyle = pal[ch]; x.fillRect(j, y, 1, 1); } });
+      });
+      return c;
+    });
   }
+  const LINEAS = [BORDE + 34, BORDE + 69];                 // líneas punteadas (carriles 2 y 4 a la vista)
+  const SEG_ALCANTARILLA = 30, SEG_ARCOIRIS = 90, ESCUDO = 600;   // 600 cuadros ≈ 10 s
+  const toca = (ax, ay, bx, by) => Math.abs(ax - bx) < 9 && Math.abs(ay - by) < 14;
 
   // Motor común: estado de la pista y dibujo en un contexto de W×H.
   // Con niveles (partida completa), la velocidad sube a saltos cada SEG_NIVEL segundos.
   const SEG_NIVEL = 15, VEL_BASE = 1.6, VEL_SALTO = 0.5, VEL_MAX = 5.6;
   function motor(alto = H, niveles = false) {
     const m = {
-      nivel: 1, segundos: 0, aviso: 0,
+      nivel: 1, segundos: 0, aviso: 0, cuadro: 0,
       jugador: null, rivales: [], vel: 1.6, recorrido: 0, raya: 0, generar: 40, giro: 0, choque: 0,
       lluvia: [...Array(8)].map((_, i) => ({ x: i < 4 ? 3 + i * 6 : W - BORDE + 3 + (i - 4) * 6, y: Math.random() * alto, v: 0.6 + Math.random() })),
-      reiniciar() { m.jugador = { x: W / 2 - 5, y: alto - 30 }; m.rivales = []; m.vel = 1.6; m.recorrido = 0; m.raya = 0; m.generar = 40; m.giro = 0; m.choque = 0; m.nivel = 1; m.segundos = 0; m.aviso = 0; },
+      reiniciar() { m.jugador = { x: W / 2 - 5, y: alto - 30 }; m.rivales = []; m.vel = 1.6; m.recorrido = 0; m.raya = 0; m.generar = 40; m.giro = 0; m.choque = 0; m.nivel = 1; m.segundos = 0; m.aviso = 0;
+        m.alcantarillas = []; m.chispas = []; m.escudo = 0; m.proxAlc = SEG_ALCANTARILLA; m.proxArco = SEG_ARCOIRIS; m.motivo = ''; },
       avanzar(dt, enMarcha) {
         for (const g of m.lluvia) { g.y += g.v * dt * (enMarcha ? 1 + m.vel / 2 : 0.6); if (g.y > alto + 8) g.y = -4; }
+        m.cuadro += dt;
+        for (const c of m.chispas) c.t -= dt;
+        m.chispas = m.chispas.filter(c => c.t > 0);
         if (!enMarcha) return false;
         if (niveles) {
           m.segundos += dt / 60;
@@ -49,7 +67,8 @@
         } else m.vel = Math.min(5, m.vel + 0.0009 * dt);
         if (m.aviso > 0) m.aviso = Math.max(0, m.aviso - dt);
         m.recorrido += m.vel * dt * 0.5; m.raya += m.vel * dt;
-        m.jugador.x = Math.max(BORDE + 2, Math.min(W - BORDE - 12, m.jugador.x + m.giro * (1.4 + m.vel * 0.25) * dt));
+        const minX = niveles ? BORDE + 1 : BORDE + 2, maxX = niveles ? W - BORDE - 11 : W - BORDE - 12;
+        m.jugador.x = Math.max(minX, Math.min(maxX, m.jugador.x + m.giro * (1.4 + m.vel * 0.25) * dt));
         m.generar -= m.vel * dt;
         if (m.generar <= 0) {
           // Solo aparece un rival si queda al menos otro carril libre arriba: nunca hay muros imposibles.
@@ -60,9 +79,39 @@
           }
           m.generar = 34 + Math.random() * 40 - m.vel * 3;
         }
+        if (niveles) {
+          if (m.segundos >= m.proxAlc) {                       // alcantarilla sobre una línea punteada
+            m.alcantarillas.push({ x: LINEAS[(Math.random() * 2) | 0] - 5, y: -10 });
+            m.proxAlc += SEG_ALCANTARILLA;
+          }
+          if (m.segundos >= m.proxArco) {                      // coche arcoíris en un carril libre
+            const libres = [0, 1, 2].filter(c => !m.rivales.some(r => r.c === c && r.y < 40));
+            if (libres.length) {
+              const c = libres[(Math.random() * libres.length) | 0];
+              m.rivales.push({ c, x: CARRILES[c], y: -18, v: VEL_CARRIL[c], arco: true });
+              m.proxArco += SEG_ARCOIRIS;
+            }
+          }
+          if (m.escudo > 0) m.escudo = Math.max(0, m.escudo - dt);
+          for (const a of m.alcantarillas) a.y += m.vel * dt;
+          m.alcantarillas = m.alcantarillas.filter(a => a.y < alto + 12);
+        }
         for (const r of m.rivales) r.y += (m.vel - r.v) * dt;
         m.rivales = m.rivales.filter(r => r.y < alto + 20);
-        return m.rivales.some(r => Math.abs(r.x - m.jugador.x) < 9 && Math.abs(r.y - m.jugador.y) < 14);
+        const j = m.jugador;
+        if (niveles) {
+          // Bordes y alcantarillas chocan siempre, aunque el coche sea arcoíris.
+          if (j.x <= BORDE + 1 || j.x >= W - BORDE - 11) { m.motivo = 'borde'; return true; }
+          if (m.alcantarillas.some(a => Math.abs(a.x + 5 - (j.x + 5)) < 9 && Math.abs(a.y + 4 - (j.y + 8)) < 11)) { m.motivo = 'alcantarilla'; return true; }
+        }
+        for (const r of m.rivales.filter(r => toca(r.x, r.y, j.x, j.y))) {
+          if (r.arco) { m.escudo = ESCUDO; m.aviso = 0; }
+          else if (m.escudo > 0) m.chispas.push({ x: r.x + 5, y: r.y + 8, t: 24 });   // lo aparta de un golpe
+          else { m.motivo = 'auto'; return true; }
+          r.fuera = true;
+        }
+        m.rivales = m.rivales.filter(r => !r.fuera);
+        return false;
       },
       dibujar(ctx) {
         ctx.fillStyle = '#0b0d0c'; ctx.fillRect(0, 0, W, alto);
@@ -75,8 +124,28 @@
           ctx.fillStyle = 'rgba(61,220,132,.8)'; ctx.fillText(CHARS[(g.y | 0) % CHARS.length], g.x, g.y);
           ctx.fillStyle = 'rgba(61,220,132,.3)'; ctx.fillText(CHARS[((g.y | 0) + 3) % CHARS.length], g.x, g.y - 7);
         }
-        for (const r of m.rivales) ctx.drawImage(sprites[r.p], Math.round(r.x), Math.round(r.y));
-        if (m.jugador) ctx.drawImage(sprites.oni, Math.round(m.jugador.x), Math.round(m.jugador.y));
+        for (const a of m.alcantarillas) {
+          const x = Math.round(a.x), y = Math.round(a.y);
+          ctx.fillStyle = '#7d8580'; ctx.fillRect(x + 2, y, 6, 8); ctx.fillRect(x, y + 2, 10, 4); ctx.fillRect(x + 1, y + 1, 8, 6);
+          ctx.fillStyle = '#000000'; ctx.fillRect(x + 2, y + 2, 6, 4); ctx.fillRect(x + 3, y + 1, 4, 6);
+          ctx.fillStyle = '#3a403c'; ctx.fillRect(x + 2, y + 3, 6, 1); ctx.fillRect(x + 4, y + 1, 1, 6);
+        }
+        const arco = () => sprites.arco[((m.cuadro / 4) | 0) % sprites.arco.length];
+        for (const r of m.rivales) ctx.drawImage(r.arco ? arco() : sprites[r.p], Math.round(r.x), Math.round(r.y));
+        for (const c of m.chispas) {
+          ctx.fillStyle = c.t % 6 < 3 ? '#ffcf4a' : '#ffffff';
+          const d = (24 - c.t) / 2;
+          for (let i = 0; i < 6; i++) { const ang = i * Math.PI / 3; ctx.fillRect(Math.round(c.x + Math.cos(ang) * d), Math.round(c.y + Math.sin(ang) * d), 2, 2); }
+        }
+        if (m.jugador) {
+          const parpadea = m.escudo > 0 && m.escudo < 120 && ((m.cuadro / 5) | 0) % 2;
+          ctx.drawImage(m.escudo > 0 && !parpadea ? arco() : sprites.oni, Math.round(m.jugador.x), Math.round(m.jugador.y));
+        }
+        if (m.escudo > 0 && !m.choque) {
+          ctx.font = 'bold 8px monospace'; ctx.textAlign = 'center';
+          ctx.fillStyle = `hsl(${(m.cuadro * 6) % 360} 90% 65%)`;
+          ctx.fillText(`ARCOÍRIS ${Math.ceil(m.escudo / 60)}`, W / 2, 14); ctx.textAlign = 'start';
+        }
         if (m.aviso > 0 && !m.choque) {
           ctx.globalAlpha = Math.min(1, m.aviso / 20);
           ctx.fillStyle = 'rgba(11,13,12,.85)'; ctx.fillRect(BORDE + 6, 52, W - BORDE * 2 - 12, 30);
@@ -135,7 +204,8 @@
       estado = 'fin'; m.choque = 40;
       const d = m.recorrido | 0;
       if (d > record) { record = d; try { localStorage.setItem('oni-carrera-record', d); } catch (e) {} rec.textContent = `Récord ${d} m`; }
-      mensaje(`Choque a ${d} m (nivel ${m.nivel}). Espacio o toca la pista para reintentar.`);
+      const causa = { borde: 'Te saliste de la pista', alcantarilla: 'Caíste en una alcantarilla' }[m.motivo] || 'Choque';
+      mensaje(`${causa} a ${d} m (nivel ${m.nivel}). Espacio o toca la pista para reintentar.`);
     }
     function pausar(v) {
       if (v && estado === 'jugando') { estado = 'pausa'; mensaje('Pausa. Pulsa P o toca la pista para seguir.'); }
@@ -252,5 +322,5 @@
     };
   }
 
-  window.Carrera = { abrir, demo };
+  window.Carrera = { abrir, demo, motor };   // motor: expuesto para pruebas
 })();
