@@ -53,6 +53,17 @@
 
   menu.innerHTML = secciones.map(s => `<a href="#${esc(s.id)}">${esc(s.titulo)}</a>`).join('');
 
+  // Anagrama del lema (config.anagrama): letras grandes con sus palabras debajo, en grupos separados por «·».
+  function anagrama() {
+    const a = config.anagrama;
+    if (!a || !Array.isArray(a.grupos) || !a.grupos.length) return '';
+    const todas = a.grupos.flat().flatMap(x => x.palabras || []);
+    const grupos = a.grupos.map(g => `<div class="ana-grupo">${g.map(x => `
+      <div class="ana-l"><b aria-hidden="true">${esc(String(x.letra || '').slice(0, 2))}</b>${(x.palabras || []).map(p => `<span>${esc(p)}</span>`).join('')}</div>`).join('')}</div>`);
+    return `<section class="anagrama" aria-label="${esc(a.titulo || '')}: ${esc(todas.join(', '))}">
+      ${grupos.join('<span class="ana-sep" aria-hidden="true">·</span>')}</section>`;
+  }
+
   async function inicio() {
     let perfil = { datos: {}, cuerpo: '' };
     const sp = (config.secciones || []).find(s => s.id === 'portada');
@@ -81,6 +92,7 @@
         <canvas aria-hidden="true"></canvas>
         <p class="bucle-ayuda" aria-hidden="true">↑ ↓, ratón o dedo para conducir</p>
       </div>` : ''}
+      ${anagrama()}
       <h2 class="titulo-bloque">Explorar</h2>
       <div class="tarjetas">${tarjetas.join('')}</div>`;
     lluvia.montar(main.querySelector('.lluvia'));

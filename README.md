@@ -9,6 +9,8 @@
 
 [Explorar la plataforma](https://oni-iniuqrat.github.io/Oni-Iniuqrat/) · [Ver presentación](https://oni-iniuqrat.github.io/Oni-Iniuqrat/#presentar)
 
+<img src="assets/anagrama.svg" alt="IA · GATE: Investigación, Aprendizaje, Gaming, Academia, Tecnología, Exploración, Evolución" width="800">
+
 </div>
 
 ---

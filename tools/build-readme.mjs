@@ -58,6 +58,28 @@ add('<!-- Archivo generado por tools/build-readme.mjs: edita config/ y content/,
 if (lema) add(`**${lema}**`, '');
 if (p.intro && !lema) add(p.intro, '');
 if (sitio) add(`[Explorar la plataforma](${sitio}) · [Ver presentación](${sitio}#presentar)`, '');
+// Anagrama del lema como SVG propio (se ve en tema claro y oscuro de GitHub).
+let anagramaSvg = '';
+const ana = config.anagrama;
+if (ana && Array.isArray(ana.grupos) && ana.grupos.length) {
+  const COL = 124, SEP = 56, letra = '#2fbf71', tinta = '#8b949e';
+  const fuente = 'font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace"';
+  let x = 0, piezas = '';
+  ana.grupos.forEach((g, gi) => {
+    if (gi) { piezas += `<text x="${x + SEP / 2}" y="70" font-size="64" font-weight="700" fill="${tinta}" text-anchor="middle" ${fuente}>·</text>`; x += SEP; }
+    for (const l of g) {
+      const cx = x + COL / 2;
+      piezas += `<text x="${cx}" y="70" font-size="72" font-weight="700" fill="${letra}" text-anchor="middle" ${fuente}>${esc(String(l.letra || '').slice(0, 2))}</text>`;
+      (l.palabras || []).forEach((p, i) => { piezas += `<text x="${cx}" y="${98 + i * 18}" font-size="13" fill="${tinta}" text-anchor="middle" ${fuente}>${esc(p)}</text>`; });
+      x += COL;
+    }
+  });
+  const alto = 98 + 18 * Math.max(...ana.grupos.flat().map(l => (l.palabras || []).length)) - 4;
+  const todas = ana.grupos.flat().flatMap(l => l.palabras || []);
+  anagramaSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="${x}" height="${alto}" viewBox="0 0 ${x} ${alto}" role="img" aria-label="${esc(ana.titulo || '')}: ${esc(todas.join(', '))}">${piezas}</svg>\n`;
+  add(`<img src="assets/anagrama.svg" alt="${esc(ana.titulo || '')}: ${esc(todas.join(', '))}" width="${x}">`, '');
+}
+
 add('</div>', '', '---', '');
 
 for (const s of p.secciones) add(`### ${s.titulo}`, '', s.texto, '');
@@ -93,13 +115,16 @@ if (lineas[lineas.length - 2] !== '---') add('---', '');
 add('<sub>Portada generada automáticamente desde <code>content/</code> y <code>config/</code>.</sub>', '');
 
 const salida = lineas.join('\n');
+const anaRuta = join(raiz, 'assets/anagrama.svg');
+const anaActual = existsSync(anaRuta) ? readFileSync(anaRuta, 'utf8') : '';
 const actual = existsSync(join(raiz, 'README.md')) ? leer('README.md') : '';
 if (process.argv.includes('--check')) {
-  if (actual !== salida) { console.error('README.md no está al día: ejecuta node tools/build-readme.mjs'); process.exit(1); }
+  if (actual !== salida || anaActual !== anagramaSvg) { console.error('README.md no está al día: ejecuta node tools/build-readme.mjs'); process.exit(1); }
   console.log('README.md al día.');
-} else if (actual === salida) {
+} else if (actual === salida && anaActual === anagramaSvg) {
   console.log('README.md sin cambios.');
 } else {
   writeFileSync(join(raiz, 'README.md'), salida);
+  if (anagramaSvg) writeFileSync(anaRuta, anagramaSvg);
   console.log('README.md actualizado.');
 }

@@ -8,6 +8,52 @@
     "sitio": "https://oni-iniuqrat.github.io/Oni-Iniuqrat/",
     "lema": "Tecnología · Academia · Gaming - Exploración - Aprendizaje, Investigación - Evolución"
   },
+  "anagrama": {
+    "titulo": "IA · GATE",
+    "grupos": [
+      [
+        {
+          "letra": "I",
+          "palabras": [
+            "Investigación"
+          ]
+        },
+        {
+          "letra": "A",
+          "palabras": [
+            "Aprendizaje"
+          ]
+        }
+      ],
+      [
+        {
+          "letra": "G",
+          "palabras": [
+            "Gaming"
+          ]
+        },
+        {
+          "letra": "A",
+          "palabras": [
+            "Academia"
+          ]
+        },
+        {
+          "letra": "T",
+          "palabras": [
+            "Tecnología"
+          ]
+        },
+        {
+          "letra": "E",
+          "palabras": [
+            "Exploración",
+            "Evolución"
+          ]
+        }
+      ]
+    ]
+  },
   "tema": {
     "nombre": "matrix-grafito",
     "fondo": "#0b0d0c",
