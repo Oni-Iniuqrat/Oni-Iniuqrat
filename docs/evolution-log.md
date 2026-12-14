@@ -12,3 +12,4 @@
 - **2026-12-14** · Correcciones: Oni asoma solo cada cierto tiempo (también sin navegar), «oni» funciona con animaciones pausadas, y las alcantarillas caen donde más se queda tu coche.
 - **2026-12-14** · Oni asoma por cualquier borde de la ventana, cerca de donde está el usuario.
 - **2026-12-14** · Estadísticas de GitHub (API oficial, sin terceros) en el sitio, la presentación y el README; Evolution Log y Próximos objetivos ocultos.
+- **2026-12-14** · Anagrama visual del lema «IA · GATE» en la portada del sitio y del perfil.

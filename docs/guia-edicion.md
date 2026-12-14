@@ -8,6 +8,7 @@ Todo se edita desde GitHub, sin instalar nada: abre el archivo, pulsa el lápiz 
 |---|---|
 | Mi presentación, intereses y líneas de investigación | `content/identidad/perfil.md` |
 | El lema de la portada | `content/identidad/perfil.md` → línea `lema:` |
+| Anagrama IA · GATE (letras y palabras) | `config/site.json` → `anagrama` |
 | Qué secciones se ven, su orden y sus títulos | `config/site.json` → `secciones` |
 | Colores del tema y de la capa del avatar | `config/site.json` → `tema` |
 | Frases y mensaje secreto del easter egg | `config/site.json` → `easter_eggs` |

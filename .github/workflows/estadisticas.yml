@@ -35,7 +35,7 @@ jobs:
         run: node tools/build-readme.mjs
       - name: Guardar cambios
         run: |
-          git add content/github/stats.json assets/github README.md
+          git add content/github/stats.json assets/github assets/anagrama.svg README.md
           if git diff --cached --quiet; then
             echo "Sin cambios."
             exit 0

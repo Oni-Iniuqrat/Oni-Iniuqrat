@@ -195,3 +195,13 @@ body.jugando{overflow:hidden}
 .d-cuerpo .g-stats.compacto .g-act{height:22cqh}
 .g-col:nth-child(-n+3)[data-tip]::after{left:0;transform:none}
 .g-col:nth-last-child(-n+3)[data-tip]::after{left:auto;right:0;transform:none}
+
+/* Anagrama del lema (config.anagrama): IA · GATE */
+.anagrama{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:8px 20px;margin:0 0 40px;padding:24px 16px;border:1px solid var(--borde);border-radius:12px;background:var(--panel)}
+.ana-grupo{display:flex;gap:clamp(12px,1.6vw,18px)}
+.ana-l{display:grid;justify-items:center;align-content:start;gap:2px;min-width:clamp(56px,9vw,104px)}
+.ana-l b{font:700 clamp(44px,7vw,84px)/1 var(--mono);color:var(--acento);text-shadow:0 0 18px rgb(61 220 132/.35)}
+.ana-l span{font:clamp(12px,1.15vw,14px)/1.35 var(--mono);color:var(--texto);white-space:nowrap}
+.ana-l span+span{color:var(--texto2)}
+.ana-sep{font:700 clamp(44px,7vw,84px)/1 var(--mono);color:var(--texto2);align-self:flex-start}
+@media (max-width:560px){.anagrama{flex-direction:column;align-items:center}.ana-sep{display:none}.ana-grupo+.ana-sep+.ana-grupo{padding-top:16px;border-top:1px dashed var(--borde)}}
