@@ -5,7 +5,8 @@
     "alternativo": "Oni_Iniuqrat",
     "github": "Oni-Iniuqrat",
     "avatar": "assets/avatar/avatar-grafito.webp",
-    "sitio": "https://oni-iniuqrat.github.io/Oni-Iniuqrat/"
+    "sitio": "https://oni-iniuqrat.github.io/Oni-Iniuqrat/",
+    "lema": "Tecnología · Academia · Gaming - Exploración - Aprendizaje, Investigación - Evolución"
   },
   "tema": {
     "nombre": "matrix-grafito",
@@ -75,7 +76,9 @@
     "activo": true,
     "sprite": "assets/animaciones/oni-pixel.png",
     "probabilidad_al_navegar": 0.2,
-    "espera_minima_segundos": 90,
+    "espera_minima_segundos": 45,
+    "primera_aparicion_segundos": 25,
+    "intervalo_segundos": [60, 120],
     "codigo_secreto": "oni",
     "frases": [
       "¡Wazzaaaaa!",

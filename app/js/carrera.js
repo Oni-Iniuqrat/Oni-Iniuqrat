@@ -39,6 +39,8 @@
     });
   }
   const LINEAS = [BORDE + 34, BORDE + 69];                 // líneas punteadas (carriles 2 y 4 a la vista)
+  // Puntos donde puede caer una alcantarilla: los 3 carriles y las 2 líneas punteadas (centro, en x).
+  const PUNTOS = [CARRILES[0] + 5, LINEAS[0], CARRILES[1] + 5, LINEAS[1], CARRILES[2] + 5];
   const SEG_ALCANTARILLA = 7, SEG_ARCOIRIS = 90, ESCUDO = 600;   // 600 cuadros ≈ 10 s
   const toca = (ax, ay, bx, by) => Math.abs(ax - bx) < 9 && Math.abs(ay - by) < 14;
 
@@ -51,7 +53,7 @@
       jugador: null, rivales: [], vel: 1.6, recorrido: 0, raya: 0, generar: 40, giro: 0, choque: 0,
       lluvia: [...Array(8)].map((_, i) => ({ x: i < 4 ? 3 + i * 6 : W - BORDE + 3 + (i - 4) * 6, y: Math.random() * alto, v: 0.6 + Math.random() })),
       reiniciar() { m.jugador = { x: W / 2 - 5, y: alto - 30 }; m.rivales = []; m.vel = 1.6; m.recorrido = 0; m.raya = 0; m.generar = 40; m.giro = 0; m.choque = 0; m.nivel = 1; m.segundos = 0; m.aviso = 0;
-        m.alcantarillas = []; m.chispas = []; m.escudo = 0; m.proxAlc = SEG_ALCANTARILLA; m.proxArco = SEG_ARCOIRIS; m.motivo = ''; },
+        m.alcantarillas = []; m.chispas = []; m.presencia = PUNTOS.map(() => 0); m.escudo = 0; m.proxAlc = SEG_ALCANTARILLA; m.proxArco = SEG_ARCOIRIS; m.motivo = ''; },
       avanzar(dt, enMarcha) {
         for (const g of m.lluvia) { g.y += g.v * dt * (enMarcha ? 1 + m.vel / 2 : 0.6); if (g.y > alto + 8) g.y = -4; }
         m.cuadro += dt;
@@ -72,7 +74,8 @@
         m.generar -= m.vel * dt;
         if (m.generar <= 0) {
           // Solo aparece un rival si queda al menos otro carril libre arriba: nunca hay muros imposibles.
-          const libres = [0, 1, 2].filter(c => !m.rivales.some(r => r.c === c && r.y < 40));
+          // Una alcantarilla en un carril también lo ocupa: nunca hay muros imposibles.
+          const libres = [0, 1, 2].filter(c => !m.rivales.some(r => r.c === c && r.y < 40) && !m.alcantarillas.some(a => a.c === c && a.y < 40));
           if (libres.length >= 2) {
             const c = libres[(Math.random() * libres.length) | 0];
             m.rivales.push({ c, x: CARRILES[c] - 2 + Math.random() * 4, y: -18, v: VEL_CARRIL[c], p: RIVALES[(Math.random() * RIVALES.length) | 0] });
@@ -80,12 +83,18 @@
           m.generar = 34 + Math.random() * 40 - m.vel * 3;
         }
         if (niveles) {
-          if (m.segundos >= m.proxAlc) {                       // alcantarilla sobre una línea punteada
-            m.alcantarillas.push({ x: LINEAS[(Math.random() * 2) | 0] - 5, y: -10 });
+          // Memoria de los últimos ~7 s: dónde se queda más el coche (carril o línea punteada).
+          const cx = m.jugador.x + 5, olvido = Math.max(0, 1 - dt / 420);
+          let cerca = 0;
+          PUNTOS.forEach((p, i) => { m.presencia[i] *= olvido; if (Math.abs(p - cx) < Math.abs(PUNTOS[cerca] - cx)) cerca = i; });
+          m.presencia[cerca] += dt;
+          if (m.segundos >= m.proxAlc) {                       // la alcantarilla cae donde más se queda el coche
+            const i = m.presencia.indexOf(Math.max(...m.presencia));
+            m.alcantarillas.push({ x: PUNTOS[i] - 5, y: -10, c: i % 2 === 0 ? i / 2 : -1 });
             m.proxAlc += SEG_ALCANTARILLA;
           }
           if (m.segundos >= m.proxArco) {                      // coche arcoíris en un carril libre
-            const libres = [0, 1, 2].filter(c => !m.rivales.some(r => r.c === c && r.y < 40));
+            const libres = [0, 1, 2].filter(c => !m.rivales.some(r => r.c === c && r.y < 40) && !m.alcantarillas.some(a => a.c === c && a.y < 40));
             if (libres.length) {
               const c = libres[(Math.random() * libres.length) | 0];
               m.rivales.push({ c, x: CARRILES[c], y: -18, v: VEL_CARRIL[c], arco: true });
@@ -245,7 +254,7 @@
     document.addEventListener('keydown', teclas);
     document.addEventListener('keyup', soltar);
     document.addEventListener('visibilitychange', oculto);
-    mensaje('Esquiva el tráfico. ← → para moverte, Espacio para empezar.');
+    mensaje('Esquiva el tráfico, los bordes y las alcantarillas. El coche arcoíris te protege. ← → para moverte, Espacio para empezar.');
     raf = requestAnimationFrame(paso);
     capa.querySelector('[data-a=salir]').focus({ preventScroll: true });
     abierto = { cerrar };
