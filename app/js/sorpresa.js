@@ -1,7 +1,7 @@
 // Easter egg: Oni asoma brevemente por una esquina. Nunca bloquea la lectura ni la navegación.
 (function () {
   const { esc } = window.MD;
-  let cfg = null, activo = true, ultimo = 0, nodo = null, timer = 0, buffer = '';
+  let cfg = null, activo = true, codigoOk = true, ultimo = 0, nodo = null, timer = 0, buffer = '', reloj = 0;
 
   function quitar() { clearTimeout(timer); if (nodo) nodo.remove(); nodo = null; }
 
@@ -17,8 +17,21 @@
     nodo.querySelector('.cerrar-s').focus({ preventScroll: true });
   }
 
+  // Aparición espontánea: la primera a los ~25 s y luego cada 60–120 s, en cualquier página.
+  function programar(seg) {
+    clearTimeout(reloj);
+    if (!cfg) return;
+    const [a, b] = cfg.intervalo_segundos || [60, 120];
+    reloj = setTimeout(() => {
+      if (!document.hidden && !document.body.classList.contains('jugando')) aparecer(false);
+      programar();
+    }, (seg ?? a + Math.random() * (b - a)) * 1000);
+  }
+
+  // forzado (código «oni»): funciona aunque las animaciones estén pausadas; solo lo impide apagar las sorpresas.
   function aparecer(forzado) {
-    if (!cfg || !activo || document.body.classList.contains('presentando')) return;
+    if (!cfg || document.body.classList.contains('presentando')) return;
+    if (forzado ? !codigoOk : !activo) return;
     if (!forzado && Date.now() - ultimo < (cfg.espera_minima_segundos ?? 90) * 1000) return;
     ultimo = Date.now();
     quitar();
@@ -59,11 +72,13 @@
       cfg = config.easter_eggs || null;
       if (!cfg || cfg.activo === false) { cfg = null; return false; }
       activo = encendido;
-      ultimo = Date.now();
+      ultimo = 0;
       document.addEventListener('keydown', teclas);
+      programar(cfg.primera_aparicion_segundos ?? 25);
       return true;
     },
-    activar(v) { activo = v; if (!v) quitar(); },
+    // v: apariciones espontáneas (sorpresas y animaciones activas); codigo: el código «oni» (sorpresas activas)
+    activar(v, codigo = v) { activo = v; codigoOk = codigo; if (!codigo) quitar(); else if (!v && nodo && !nodo.classList.contains('abierto')) quitar(); },
     alNavegar() {
       if (cfg && Math.random() < (cfg.probabilidad_al_navegar ?? 0.2)) setTimeout(() => aparecer(false), 1200);
     },

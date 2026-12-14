@@ -137,7 +137,6 @@ body.presentando>:not(.presentar){visibility:hidden}
 @keyframes asomaDer{0%{transform:translateX(100%)}12%,82%{transform:translateX(0)}100%{transform:translateX(100%)}}
 @keyframes asomaIzq{0%{transform:translateX(-100%)}12%,82%{transform:translateX(0)}100%{transform:translateX(-100%)}}
 @keyframes bocadillo{0%,12%{opacity:0}20%,78%{opacity:1}90%,100%{opacity:0}}
-@media (prefers-reduced-motion:reduce){.sorpresa{display:none}}
 
 /* Minijuego: Carrera digital */
 body.jugando{overflow:hidden}

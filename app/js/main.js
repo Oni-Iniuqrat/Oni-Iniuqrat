@@ -59,7 +59,7 @@
     if (sp) try { perfil = await fuente(sp); } catch (e) { console.error(e); }
     const id = config.identidad || {};
     const nombre = perfil.datos.pseudonimo || id.pseudonimo || 'Oni';
-    const lema = perfil.datos.lema || '';
+    const lema = perfil.datos.lema || id.lema || '';
     const tarjetas = await Promise.all(secciones.map(async s => {
       let r = 'En construcción.';
       try { const f = await fuente(s); if (f.cuerpo) r = resumen(f.cuerpo); } catch (e) {}
@@ -189,7 +189,7 @@
     btnSor.setAttribute('aria-pressed', sorpresa);
     btnSor.setAttribute('aria-label', t); btnSor.dataset.tip = t;
     btnSor.innerHTML = sorpresa ? ICONOS.sorpresa : ICONOS.sorpresa_no;
-    window.Sorpresa.activar(sorpresa && anim);
+    window.Sorpresa.activar(sorpresa && anim, sorpresa);
   }
   if (window.Sorpresa.iniciar(config, sorpresa && anim)) {
     btnSor.hidden = false;
