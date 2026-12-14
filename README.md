@@ -9,7 +9,7 @@
 
 [Explorar la plataforma](https://oni-iniuqrat.github.io/Oni-Iniuqrat/) · [Ver presentación](https://oni-iniuqrat.github.io/Oni-Iniuqrat/#presentar)
 
-<img src="assets/anagrama.svg" alt="I · GATEEA: Investigación, Gaming, Academia, Tecnología, Exploración, Evolución, Aprendizaje" width="924">
+<img src="assets/anagrama.svg" alt="I · GATEE · A: Investigación, Gaming, Academia, Tecnología, Exploración, Evolución, Aprendizaje" width="924">
 
 </div>
 
