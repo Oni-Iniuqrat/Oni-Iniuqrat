@@ -158,7 +158,7 @@ body.jugando{overflow:hidden}
 .sorpresa .jugar{margin-top:6px;font:600 14px var(--mono);color:#0b0d0c;background:var(--acento);border:0;min-height:40px}
 
 /* Bucle animado de la pista, entre el lema y Explorar: conduce solo o lo maneja el usuario */
-.bucle{position:relative;margin:-24px 0 40px;border:1px solid var(--borde);border-radius:12px;overflow:hidden;background:#151917}
+.bucle{position:relative;margin:0 0 40px;border:1px solid var(--borde);border-radius:12px;overflow:hidden;background:#151917}
 .bucle:hover,.bucle:focus-visible{border-color:var(--acento);outline:none}
 .bucle canvas{display:block;width:100%;height:auto;image-rendering:pixelated;touch-action:none;cursor:ns-resize}
 .bucle-ayuda{position:absolute;left:10px;bottom:6px;margin:0;font:12px var(--mono);color:var(--texto2);background:rgb(0 0 0/.6);padding:2px 6px;border-radius:4px;opacity:0;transition:opacity .2s;pointer-events:none}
@@ -197,7 +197,7 @@ body.jugando{overflow:hidden}
 .g-col:nth-last-child(-n+3)[data-tip]::after{left:auto;right:0;transform:none}
 
 /* Anagrama del lema (config.anagrama): IA · GATE */
-.anagrama{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:8px 20px;margin:0 0 40px;padding:24px 16px;border:1px solid var(--borde);border-radius:12px;background:var(--panel)}
+.anagrama{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:8px 20px;margin:-24px 0 24px;padding:24px 16px;border:1px solid var(--borde);border-radius:12px;background:var(--panel)}
 .ana-grupo{display:flex;gap:clamp(12px,1.6vw,18px)}
 .ana-l{display:grid;justify-items:center;align-content:start;gap:2px;min-width:clamp(56px,9vw,104px)}
 .ana-l b{font:700 clamp(44px,7vw,84px)/1 var(--mono);color:var(--acento);text-shadow:0 0 18px rgb(61 220 132/.35)}
@@ -205,3 +205,14 @@ body.jugando{overflow:hidden}
 .ana-l span+span{color:var(--texto2)}
 .ana-sep{font:700 clamp(44px,7vw,84px)/1 var(--mono);color:var(--texto2);align-self:flex-start}
 @media (max-width:560px){.anagrama{flex-direction:column;align-items:center}.ana-sep{display:none}.ana-grupo+.ana-sep+.ana-grupo{padding-top:16px;border-top:1px dashed var(--borde)}}
+
+/* Barra de Explorar: botones sencillos + «Otros» desplegable */
+.explorar{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start}
+.explorar-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--borde);border-radius:8px;background:var(--panel);color:var(--texto);font:600 15px var(--mono);text-decoration:none;cursor:pointer;list-style:none;transition:border-color .2s,color .2s}
+.explorar-btn:hover,.explorar-btn:focus-visible,.explorar-otros[open]>.explorar-btn{border-color:var(--acento);color:var(--acento)}
+.explorar-otros{position:relative}
+.explorar-otros>summary::-webkit-details-marker{display:none}
+.explorar-otros>summary::after{content:'▾';margin-left:8px;font-size:12px}
+.explorar-menu{position:absolute;top:calc(100% + 6px);left:0;z-index:10;min-width:220px;display:grid;padding:6px;background:var(--panel);border:1px solid var(--borde);border-radius:8px;box-shadow:0 8px 24px rgb(0 0 0/.5)}
+.explorar-menu a{padding:10px 12px;border-radius:6px;color:var(--texto);text-decoration:none;font-size:15px}
+.explorar-menu a:hover,.explorar-menu a:focus-visible{background:#1c211e;color:var(--acento)}
