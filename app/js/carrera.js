@@ -39,7 +39,7 @@
     });
   }
   const LINEAS = [BORDE + 34, BORDE + 69];                 // líneas punteadas (carriles 2 y 4 a la vista)
-  const SEG_ALCANTARILLA = 30, SEG_ARCOIRIS = 90, ESCUDO = 600;   // 600 cuadros ≈ 10 s
+  const SEG_ALCANTARILLA = 7, SEG_ARCOIRIS = 90, ESCUDO = 600;   // 600 cuadros ≈ 10 s
   const toca = (ax, ay, bx, by) => Math.abs(ax - bx) < 9 && Math.abs(ay - by) < 14;
 
   // Motor común: estado de la pista y dibujo en un contexto de W×H.
