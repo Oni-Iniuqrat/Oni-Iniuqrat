@@ -17,7 +17,7 @@
 
 ### Estadísticas de GitHub
 
-**1** repositorios · **14** commits en 90 días · **0** estrellas · **0** seguidores
+**1** repositorios · **0** commits en 90 días · **0** estrellas · **0** seguidores
 
 <img src="assets/github/lenguajes.svg" alt="Lenguajes en repositorios públicos" width="100%">
 
