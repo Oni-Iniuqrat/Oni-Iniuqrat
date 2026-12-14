@@ -62,7 +62,7 @@
     const lema = perfil.datos.lema || id.lema || '';
     const tarjetas = await Promise.all(secciones.map(async s => {
       let r = 'En construcción.';
-      try { const f = await fuente(s); if (f.cuerpo) r = resumen(f.cuerpo); } catch (e) {}
+      try { const f = await fuente(s); if (f.cuerpo) r = resumen(f.cuerpo); else if (f.json && window.Estadisticas) r = Estadisticas.resumen(f.json); } catch (e) {}
       return `<a class="tarjeta" href="#${esc(s.id)}"><h2>${esc(s.titulo)}</h2><p>${esc(r)}</p></a>`;
     }));
     main.innerHTML = `
@@ -114,7 +114,8 @@
       if (f.cuerpo !== undefined) {
         html = render(f.cuerpo);
         if (!/<h1>/.test(html)) html = `<h1>${esc(s.titulo)}</h1>` + html;
-      } else html = `<h1>${esc(s.titulo)}</h1><p class="vacio">En construcción. Aún no hay contenido publicado en esta sección.</p>`;
+      } else if (f.json && s.id === 'github' && window.Estadisticas) html = `<h1>${esc(s.titulo)}</h1>` + Estadisticas.html(f.json);
+      else html = `<h1>${esc(s.titulo)}</h1><p class="vacio">En construcción. Aún no hay contenido publicado en esta sección.</p>`;
     } catch (e) {
       console.error(e);
       html = `<h1>${esc(s.titulo)}</h1><p class="vacio">No se pudo cargar esta sección.</p>`;

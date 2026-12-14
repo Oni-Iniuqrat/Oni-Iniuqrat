@@ -37,6 +37,7 @@
         try {
           const f = await fuente(s);
           if (f.cuerpo !== undefined) lista.push(...trocear(f.cuerpo, s.titulo));
+          else if (f.json && s.id === 'github' && window.Estadisticas) lista.push({ kicker: s.titulo, titulo: s.titulo, html: Estadisticas.html(f.json, true) });
           else lista.push({ kicker: s.titulo, titulo: s.titulo, html: '<p class="vacio">En construcción.</p>' });
         } catch (e) { console.error(e); }
       }

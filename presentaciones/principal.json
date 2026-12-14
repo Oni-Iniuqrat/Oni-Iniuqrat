@@ -1,11 +1,25 @@
 {
   "titulo": "Oni · Presentación",
-  "descripcion": "Presentación general: identidad, perfil y evolución.",
+  "descripcion": "Presentación general: identidad, perfil y estadísticas de GitHub.",
   "diapositivas": [
-    { "tipo": "portada" },
-    { "seccion": "perfil" },
-    { "seccion": "evolution-log" },
-    { "seccion": "objetivos" },
-    { "tipo": "cierre", "texto": "Gracias por ver." }
+    {
+      "tipo": "portada"
+    },
+    {
+      "seccion": "perfil"
+    },
+    {
+      "seccion": "github"
+    },
+    {
+      "seccion": "evolution-log"
+    },
+    {
+      "seccion": "objetivos"
+    },
+    {
+      "tipo": "cierre",
+      "texto": "Gracias por ver."
+    }
   ]
 }

@@ -62,6 +62,21 @@ add('</div>', '', '---', '');
 
 for (const s of p.secciones) add(`### ${s.titulo}`, '', s.texto, '');
 
+const statsRuta = fuenteDe('github');
+if (statsRuta && existsSync(join(raiz, statsRuta))) {
+  let st = null;
+  try { st = JSON.parse(leer(statsRuta)); } catch (e) {}
+  if (st && st.estado === 'ok') {
+    const r = st.resumen || {}, n = v => (v ?? null) === null ? '—' : v;
+    const titulo = secciones.find(s => s.id === 'github')?.titulo || 'Estadísticas de GitHub';
+    add(`### ${titulo}`, '',
+      `**${n(r.repositorios)}** repositorios · **${n(r.commits_90_dias)}** commits en 90 días · **${n(r.estrellas)}** estrellas · **${n(r.seguidores)}** seguidores`, '');
+    if (existsSync(join(raiz, 'assets/github/lenguajes.svg'))) add('<img src="assets/github/lenguajes.svg" alt="Lenguajes en repositorios públicos" width="100%">', '');
+    if (existsSync(join(raiz, 'assets/github/actividad.svg'))) add('<img src="assets/github/actividad.svg" alt="Commits por semana en los últimos 90 días" width="100%">', '');
+    if (st.fecha_consulta) add(`<sub>Datos públicos de la API de GitHub, actualizados el ${st.fecha_consulta.slice(0, 10)}.</sub>`, '');
+  }
+}
+
 const logRuta = fuenteDe('evolution-log');
 if (logRuta && existsSync(join(raiz, logRuta))) {
   const entradas = leer(logRuta).split(/\r?\n/).filter(l => /^\s*[-*]\s+/.test(l));
@@ -74,7 +89,8 @@ if (objRuta && existsSync(join(raiz, objRuta))) {
   if (pend.length) add('### Próximos objetivos', '', ...pend.slice(0, 3), '');
 }
 
-add('---', '', '<sub>Portada generada automáticamente desde <code>content/</code> y <code>config/</code>.</sub>', '');
+if (lineas[lineas.length - 2] !== '---') add('---', '');
+add('<sub>Portada generada automáticamente desde <code>content/</code> y <code>config/</code>.</sub>', '');
 
 const salida = lineas.join('\n');
 const actual = existsSync(join(raiz, 'README.md')) ? leer('README.md') : '';
