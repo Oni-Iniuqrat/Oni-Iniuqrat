@@ -13,4 +13,16 @@
 
 ---
 
+### Estadísticas de GitHub
+
+**1** repositorios · **13** commits en 90 días · **0** estrellas · **0** seguidores
+
+<img src="assets/github/lenguajes.svg" alt="Lenguajes en repositorios públicos" width="100%">
+
+<img src="assets/github/actividad.svg" alt="Commits por semana en los últimos 90 días" width="100%">
+
+<sub>Datos públicos de la API de GitHub, actualizados el 2026-12-14.</sub>
+
+---
+
 <sub>Portada generada automáticamente desde <code>content/</code> y <code>config/</code>.</sub>

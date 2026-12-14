@@ -1,8 +1,98 @@
 {
-  "fuente": "manual",
-  "fecha_consulta": null,
-  "estado": "sin_datos",
-  "nota": "Aún no se han recopilado estadísticas. La interfaz mostrará 'en construcción', nunca ceros como resultado.",
-  "repositorios": [],
-  "lenguajes": []
+  "fuente": "api.github.com",
+  "fecha_consulta": "2026-12-14T01:29:36.104Z",
+  "estado": "ok",
+  "usuario": "Oni-Iniuqrat",
+  "perfil": "https://github.com/Oni-Iniuqrat",
+  "resumen": {
+    "repositorios": 1,
+    "estrellas": 0,
+    "forks": 0,
+    "seguidores": 0,
+    "commits_90_dias": 13,
+    "en_github_desde": "2026"
+  },
+  "lenguajes": [
+    {
+      "nombre": "JavaScript",
+      "bytes": 49713,
+      "pct": 78.2
+    },
+    {
+      "nombre": "CSS",
+      "bytes": 12228,
+      "pct": 19.2
+    },
+    {
+      "nombre": "HTML",
+      "bytes": 1661,
+      "pct": 2.6
+    }
+  ],
+  "actividad": {
+    "semanas": [
+      {
+        "inicio": "2026-09-21",
+        "commits": 0
+      },
+      {
+        "inicio": "2026-09-28",
+        "commits": 0
+      },
+      {
+        "inicio": "2026-10-05",
+        "commits": 0
+      },
+      {
+        "inicio": "2026-10-12",
+        "commits": 0
+      },
+      {
+        "inicio": "2026-10-19",
+        "commits": 0
+      },
+      {
+        "inicio": "2026-10-26",
+        "commits": 0
+      },
+      {
+        "inicio": "2026-11-02",
+        "commits": 0
+      },
+      {
+        "inicio": "2026-11-09",
+        "commits": 0
+      },
+      {
+        "inicio": "2026-11-16",
+        "commits": 0
+      },
+      {
+        "inicio": "2026-11-23",
+        "commits": 0
+      },
+      {
+        "inicio": "2026-11-30",
+        "commits": 0
+      },
+      {
+        "inicio": "2026-12-07",
+        "commits": 9
+      },
+      {
+        "inicio": "2026-12-14",
+        "commits": 4
+      }
+    ]
+  },
+  "repositorios": [
+    {
+      "nombre": "Oni-Iniuqrat",
+      "descripcion": "Introduce Myselft",
+      "url": "https://github.com/Oni-Iniuqrat/Oni-Iniuqrat",
+      "estrellas": 0,
+      "lenguaje": "JavaScript",
+      "actualizado": "2026-12-14"
+    }
+  ]
 }
