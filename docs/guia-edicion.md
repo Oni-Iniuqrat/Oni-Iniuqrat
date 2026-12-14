@@ -55,7 +55,7 @@ Si editas archivos de `app/`, sube el número `?v=` en `index.html` (por ejemplo
 
 ## Atajos
 
-- Oni asoma solo a los ~25 s y luego cada 1–2 minutos (`easter_eggs.primera_aparicion_segundos` e `intervalo_segundos`). Escribe **oni** para llamarlo cuando quieras; funciona aunque pauses las animaciones. El icono del fantasma apaga las sorpresas.
+- Oni asoma por cualquier borde de la ventana (izquierda, derecha, arriba o abajo), casi siempre cerca de donde tienes el puntero. Asoma solo a los ~25 s y luego cada 1–2 minutos (`easter_eggs.primera_aparicion_segundos` e `intervalo_segundos`). Escribe **oni** para llamarlo cuando quieras; funciona aunque pauses las animaciones. El icono del fantasma apaga las sorpresas.
 - La pista animada de la portada se puede conducir con ↑ ↓, el ratón o el dedo. El juego completo solo se abre desde el easter egg: pulsando a Oni cuando asoma o escribiendo **turbo**.
 - Escribe **turbo** para jugar a Carrera digital (← → para moverte, Espacio para empezar, P para pausar). Cada 15 segundos sube de nivel y aumenta la velocidad (ajustable en `app/js/carrera.js`: `SEG_NIVEL`, `VEL_SALTO`, `VEL_MAX`). Cada 7 s aparece una alcantarilla justo donde más se ha quedado tu coche en los últimos segundos (un carril o una línea punteada) y cada 90 s un coche arcoíris: al tocarlo, tu coche es inmune a los demás coches durante 10 s (no a bordes ni alcantarillas). Tocar el borde de la pista es choque. Ajustes: `SEG_ALCANTARILLA`, `SEG_ARCOIRIS`, `ESCUDO`. El código se cambia en `config/site.json` → `easter_eggs.codigo_juego`.
 - En el modo presentar: ← → para moverte, **Esc** para salir.
