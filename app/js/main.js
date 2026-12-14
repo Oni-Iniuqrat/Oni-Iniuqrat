@@ -80,7 +80,6 @@
       ${window.Carrera ? `<div class="bucle" tabindex="0" role="group" aria-label="Pista animada: usa ↑ ↓, el ratón o el dedo para conducir">
         <canvas aria-hidden="true"></canvas>
         <p class="bucle-ayuda" aria-hidden="true">↑ ↓, ratón o dedo para conducir</p>
-        <button type="button" class="ico bucle-jugar" aria-label="Jugar a pantalla completa" data-tip="Jugar a pantalla completa">${ICONOS.expandir}</button>
       </div>` : ''}
       <h2 class="titulo-bloque">Explorar</h2>
       <div class="tarjetas">${tarjetas.join('')}</div>`;
@@ -90,7 +89,6 @@
       demo = window.Carrera.demo(bucle.querySelector('canvas'));
       demo.activar(anim && !document.body.classList.contains('jugando'));
       const cv = bucle.querySelector('canvas');
-      bucle.querySelector('.bucle-jugar').addEventListener('click', () => { demo.activar(false); window.Carrera.abrir(); });
       bucle.addEventListener('keydown', e => {
         if (e.key === 'ArrowUp') { e.preventDefault(); demo.girar(-1); }
         else if (e.key === 'ArrowDown') { e.preventDefault(); demo.girar(1); }
