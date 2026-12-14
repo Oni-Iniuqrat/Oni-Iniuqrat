@@ -36,6 +36,12 @@
       "visible": true
     },
     {
+      "id": "github",
+      "titulo": "Estadísticas de GitHub",
+      "fuente": "content/github/stats.json",
+      "visible": true
+    },
+    {
       "id": "investigacion",
       "titulo": "Líneas de investigación",
       "fuente": "content/investigacion/",
@@ -48,12 +54,6 @@
       "visible": false
     },
     {
-      "id": "github",
-      "titulo": "Actividad de GitHub",
-      "fuente": "content/github/stats.json",
-      "visible": false
-    },
-    {
       "id": "referencias",
       "titulo": "Referencias",
       "fuente": "content/referencias/",
@@ -63,13 +63,13 @@
       "id": "evolution-log",
       "titulo": "Evolution Log",
       "fuente": "docs/evolution-log.md",
-      "visible": true
+      "visible": false
     },
     {
       "id": "objetivos",
       "titulo": "Próximos objetivos",
       "fuente": "docs/pendientes.md",
-      "visible": true
+      "visible": false
     }
   ],
   "easter_eggs": {
@@ -78,7 +78,10 @@
     "probabilidad_al_navegar": 0.2,
     "espera_minima_segundos": 45,
     "primera_aparicion_segundos": 25,
-    "intervalo_segundos": [60, 120],
+    "intervalo_segundos": [
+      60,
+      120
+    ],
     "codigo_secreto": "oni",
     "frases": [
       "¡Wazzaaaaa!",

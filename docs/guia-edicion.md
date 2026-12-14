@@ -12,10 +12,13 @@ Todo se edita desde GitHub, sin instalar nada: abre el archivo, pulsa el lápiz 
 | Colores del tema y de la capa del avatar | `config/site.json` → `tema` |
 | Frases y mensaje secreto del easter egg | `config/site.json` → `easter_eggs` |
 | Orden de las diapositivas | `presentaciones/principal.json` |
-| Historial de cambios | `docs/evolution-log.md` |
-| Próximos objetivos | `docs/pendientes.md` |
+| Historial de cambios (oculto en el sitio) | `docs/evolution-log.md` |
+| Próximos objetivos (ocultos en el sitio) | `docs/pendientes.md` |
+| Estadísticas de GitHub | se generan solas cada día (`tools/build-stats.mjs`, Action «Actualizar estadísticas de GitHub») |
 
 La portada del perfil (`README.md`) se genera sola: **no la edites a mano**, cambia los archivos de arriba.
+
+Para volver a mostrar Evolution Log o Próximos objetivos, pon `"visible": true` en su sección de `config/site.json`. Para actualizar las estadísticas al momento: pestaña **Actions** → «Actualizar estadísticas de GitHub» → **Run workflow**. Solo se leen datos públicos con la API oficial de GitHub; no se usan servicios de terceros.
 
 ## Ejemplos
 
