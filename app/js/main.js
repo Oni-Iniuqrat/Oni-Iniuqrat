@@ -53,6 +53,16 @@
 
   menu.innerHTML = secciones.map(s => `<a href="#${esc(s.id)}">${esc(s.titulo)}</a>`).join('');
 
+  // «Otros» de la barra Explorar: se cierra al pulsar fuera, al elegir una opción o con Esc.
+  document.addEventListener('click', e => {
+    const m = main.querySelector('.explorar-otros[open]');
+    if (m && (!m.contains(e.target) || e.target.closest('.explorar-menu a'))) m.open = false;
+  });
+  document.addEventListener('keydown', e => {
+    const m = main.querySelector('.explorar-otros[open]');
+    if (m && e.key === 'Escape') { m.open = false; m.querySelector('summary').focus(); }
+  });
+
   // Anagrama del lema (config.anagrama): letras grandes con sus palabras debajo, en grupos separados por «·».
   function anagrama() {
     const a = config.anagrama;
@@ -70,12 +80,13 @@
     if (sp) try { perfil = await fuente(sp); } catch (e) { console.error(e); }
     const id = config.identidad || {};
     const nombre = perfil.datos.pseudonimo || id.pseudonimo || 'Oni';
-    const lema = perfil.datos.lema || id.lema || '';
-    const tarjetas = await Promise.all(secciones.map(async s => {
-      let r = 'En construcción.';
-      try { const f = await fuente(s); if (f.cuerpo) r = resumen(f.cuerpo); else if (f.json && window.Estadisticas) r = Estadisticas.resumen(f.json); } catch (e) {}
-      return `<a class="tarjeta" href="#${esc(s.id)}"><h2>${esc(s.titulo)}</h2><p>${esc(r)}</p></a>`;
-    }));
+    // Barra de Explorar: las dos primeras secciones visibles como botones; el resto, en «Otros».
+    const boton = s => `<a class="explorar-btn" href="#${esc(s.id)}">${esc(s.corto || s.titulo)}</a>`;
+    const otros = secciones.slice(2).map(s => `<a href="#${esc(s.id)}">${esc(s.titulo)}</a>`);
+    otros.push('<a href="#presentar">Ver presentación</a>');
+    if (/^[A-Za-z0-9-]+$/.test(id.github || '')) otros.push(`<a href="https://github.com/${esc(id.github)}" target="_blank" rel="noopener">Perfil en GitHub ↗</a>`);
+    const barra = `<nav class="explorar" aria-label="Explorar">${secciones.slice(0, 2).map(boton).join('')}
+      <details class="explorar-otros"><summary class="explorar-btn">Otros</summary><div class="explorar-menu">${otros.join('')}</div></details></nav>`;
     main.innerHTML = `
       <section class="heroe">
         <div class="avatar">
@@ -85,16 +96,15 @@
         </div>
         <div>
           <h1><span>&gt;</span> ${esc(nombre)}</h1>
-          ${lema ? `<p class="lema">${esc(lema)}</p>` : `<p>${esc(resumen(perfil.cuerpo.replace(/^#.*$/m, '')))}</p>`}
         </div>
       </section>
+      ${anagrama()}
       ${window.Carrera ? `<div class="bucle" tabindex="0" role="group" aria-label="Pista animada: usa ↑ ↓, el ratón o el dedo para conducir">
         <canvas aria-hidden="true"></canvas>
         <p class="bucle-ayuda" aria-hidden="true">↑ ↓, ratón o dedo para conducir</p>
       </div>` : ''}
-      ${anagrama()}
       <h2 class="titulo-bloque">Explorar</h2>
-      <div class="tarjetas">${tarjetas.join('')}</div>`;
+      ${barra}`;
     lluvia.montar(main.querySelector('.lluvia'));
     const bucle = main.querySelector('.bucle');
     if (bucle) {

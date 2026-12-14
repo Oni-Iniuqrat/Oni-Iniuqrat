@@ -9,19 +9,13 @@
     "lema": "Tecnología · Academia · Gaming - Exploración - Aprendizaje, Investigación - Evolución"
   },
   "anagrama": {
-    "titulo": "IA · GATE",
+    "titulo": "I · GATEEA",
     "grupos": [
       [
         {
           "letra": "I",
           "palabras": [
             "Investigación"
-          ]
-        },
-        {
-          "letra": "A",
-          "palabras": [
-            "Aprendizaje"
           ]
         }
       ],
@@ -47,8 +41,19 @@
         {
           "letra": "E",
           "palabras": [
-            "Exploración",
+            "Exploración"
+          ]
+        },
+        {
+          "letra": "E",
+          "palabras": [
             "Evolución"
+          ]
+        },
+        {
+          "letra": "A",
+          "palabras": [
+            "Aprendizaje"
           ]
         }
       ]
@@ -79,13 +84,15 @@
       "id": "perfil",
       "titulo": "Perfil e intereses",
       "fuente": "content/identidad/perfil.md",
-      "visible": true
+      "visible": true,
+      "corto": "Perfil"
     },
     {
       "id": "github",
       "titulo": "Estadísticas de GitHub",
       "fuente": "content/github/stats.json",
-      "visible": true
+      "visible": true,
+      "corto": "Estadísticas GitHub"
     },
     {
       "id": "investigacion",

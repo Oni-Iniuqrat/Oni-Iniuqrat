@@ -13,3 +13,4 @@
 - **2026-12-14** · Oni asoma por cualquier borde de la ventana, cerca de donde está el usuario.
 - **2026-12-14** · Estadísticas de GitHub (API oficial, sin terceros) en el sitio, la presentación y el README; Evolution Log y Próximos objetivos ocultos.
 - **2026-12-14** · Anagrama visual del lema «IA · GATE» en la portada del sitio y del perfil.
+- **2026-12-14** · Portada: anagrama «I · GATEEA» (yo gateo) bajo el avatar, sin lema bajo el nombre y barra Explorar con botones (Perfil, Estadísticas GitHub, Otros).
