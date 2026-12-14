@@ -1,6 +1,8 @@
 // Easter egg: Oni asoma brevemente por una esquina. Nunca bloquea la lectura ni la navegación.
 (function () {
   const { esc } = window.MD;
+  let puntero = null;   // última posición del puntero: Oni suele asomar cerca de donde está el usuario
+  addEventListener('pointermove', e => { puntero = { x: e.clientX, y: e.clientY, t: Date.now() }; }, { passive: true });
   let cfg = null, activo = true, codigoOk = true, ultimo = 0, nodo = null, timer = 0, buffer = '', reloj = 0;
 
   function quitar() { clearTimeout(timer); if (nodo) nodo.remove(); nodo = null; }
@@ -15,6 +17,33 @@
     clearTimeout(timer);
     timer = setTimeout(quitar, 9000);
     nodo.querySelector('.cerrar-s').focus({ preventScroll: true });
+  }
+
+  // Elige un borde de la ventana y un punto a lo largo de él: casi siempre cerca del puntero
+  // (borde más próximo, a su altura), si no al azar. Nunca tapa la barra superior.
+  function colocar(n) {
+    const W = innerWidth, H = innerHeight, T = 92;                     // T: tamaño del sprite con borde
+    const barra = document.querySelector('.barra');
+    const cab = Math.max(0, barra ? barra.getBoundingClientRect().bottom : 0);
+    let lado, pos;
+    if (puntero && Date.now() - puntero.t < 20000 && Math.random() < 0.7) {
+      const d = { izq: puntero.x, der: W - puntero.x, arriba: puntero.y - cab, abajo: H - puntero.y };
+      lado = Object.keys(d).reduce((a, b) => (d[b] < d[a] ? b : a));
+      pos = lado === 'izq' || lado === 'der' ? puntero.y : puntero.x;
+    } else {
+      lado = ['izq', 'der', 'arriba', 'abajo'][(Math.random() * 4) | 0];
+      pos = lado === 'izq' || lado === 'der' ? cab + Math.random() * (H - cab) : Math.random() * W;
+    }
+    const lim = (v, a, b) => Math.max(a, Math.min(b, v));
+    n.className = 'sorpresa ' + lado;
+    if (lado === 'izq' || lado === 'der') n.style.top = lim(pos - T / 2, cab + 8, H - T - 8) + 'px';
+    else {
+      const x = lim(pos - T / 2, 8, W - T - 8);
+      if (lado === 'arriba') n.style.top = cab + 'px';
+      const izq = x, der = W - x - T;                               // espacio libre a cada lado del sprite
+      if (izq > der) { n.classList.add('bi'); n.style.right = der + 'px'; } else n.style.left = x + 'px';
+      n.style.setProperty('--bocadillo', Math.max(izq, der) - 18 + 'px');
+    }
   }
 
   // Aparición espontánea: la primera a los ~25 s y luego cada 60–120 s, en cualquier página.
@@ -37,9 +66,8 @@
     quitar();
     const frases = cfg.frases?.length ? cfg.frases : ['¡Oni!'];
     const frase = frases[(Math.random() * frases.length) | 0];
-    const posiciones = ['abajo der', 'abajo izq', 'arriba der', 'arriba izq', 'centro der', 'centro izq'];
     nodo = document.createElement('div');
-    nodo.className = 'sorpresa ' + posiciones[(Math.random() * posiciones.length) | 0];
+    colocar(nodo);
     nodo.setAttribute('role', 'status');
     nodo.innerHTML = `
       <div class="bocadillo">${esc(frase)}</div>

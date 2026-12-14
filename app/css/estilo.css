@@ -115,25 +115,28 @@ body.presentando>:not(.presentar){visibility:hidden}
 /* Easter egg: aparición breve desde una esquina o un lado, al azar */
 .sorpresa{position:fixed;z-index:15;display:flex;gap:10px;pointer-events:none}
 .sorpresa>*{pointer-events:auto}
-.sorpresa.der{right:0;flex-direction:row}
-.sorpresa.izq{left:0;flex-direction:row-reverse}
-.sorpresa.abajo{bottom:0;align-items:flex-end}
-.sorpresa.abajo.der{right:16px}.sorpresa.abajo.izq{left:16px}
-.sorpresa.arriba{top:84px;align-items:center}
-.sorpresa.centro{top:calc(50% - 44px);align-items:center}
+/* Posición calculada en sorpresa.js: borde (izq, der, arriba, abajo) y punto a lo largo de él. .bi = bocadillo a la izquierda */
+.sorpresa.der{right:0;align-items:center}
+.sorpresa.izq{left:0;align-items:center;flex-direction:row-reverse}
+.sorpresa.abajo{bottom:0;align-items:flex-end;flex-direction:row-reverse}
+.sorpresa.arriba{align-items:flex-start;flex-direction:row-reverse;overflow:hidden;padding-bottom:8px}
+.sorpresa.abajo.bi,.sorpresa.arriba.bi{flex-direction:row}
 .sorpresa .asoma{padding:0;border:2px solid var(--acento);background:#000;min-height:0;line-height:0;animation:2.6s ease-in-out both}
 .sorpresa .asoma img{width:84px;height:84px;image-rendering:pixelated;display:block}
 .sorpresa.abajo .asoma{border-bottom:0;border-radius:6px 6px 0 0;animation-name:asomaY}
-.sorpresa.der:not(.abajo) .asoma{border-right:0;border-radius:6px 0 0 6px;animation-name:asomaDer}
-.sorpresa.izq:not(.abajo) .asoma{border-left:0;border-radius:0 6px 6px 0;animation-name:asomaIzq}
-.sorpresa .bocadillo{background:var(--panel);border:1px solid var(--acento);color:var(--texto);font:600 15px var(--mono);padding:8px 12px;border-radius:8px;max-width:240px;animation:bocadillo 2.6s ease-in-out both}
+.sorpresa.arriba .asoma{border-top:0;border-radius:0 0 6px 6px;animation-name:asomaArriba}
+.sorpresa.der .asoma{border-right:0;border-radius:6px 0 0 6px;animation-name:asomaDer}
+.sorpresa.izq .asoma{border-left:0;border-radius:0 6px 6px 0;animation-name:asomaIzq}
+.sorpresa .bocadillo{background:var(--panel);border:1px solid var(--acento);color:var(--texto);font:600 15px var(--mono);padding:8px 12px;border-radius:8px;max-width:min(240px,var(--bocadillo,240px));animation:bocadillo 2.6s ease-in-out both}
 .sorpresa.abajo .bocadillo{margin-bottom:60px}
+.sorpresa.arriba .bocadillo{margin-top:40px}
 .sorpresa.abierto .asoma,.sorpresa.abierto .bocadillo{animation:none;opacity:1;transform:none}
 .sorpresa.abierto .bocadillo{display:grid;gap:4px;font:15px/1.4 system-ui,sans-serif;position:relative;padding-right:48px}
 .sorpresa.abierto .bocadillo strong{color:var(--acento);font-family:var(--mono)}
 .sorpresa .cerrar-s{position:absolute;top:2px;right:2px}
 .sorpresa .cerrar-s::after{display:none}
 @keyframes asomaY{0%{transform:translateY(100%)}12%,82%{transform:translateY(0)}100%{transform:translateY(100%)}}
+@keyframes asomaArriba{0%{transform:translateY(-100%)}12%,82%{transform:translateY(0)}100%{transform:translateY(-100%)}}
 @keyframes asomaDer{0%{transform:translateX(100%)}12%,82%{transform:translateX(0)}100%{transform:translateX(100%)}}
 @keyframes asomaIzq{0%{transform:translateX(-100%)}12%,82%{transform:translateX(0)}100%{transform:translateX(-100%)}}
 @keyframes bocadillo{0%,12%{opacity:0}20%,78%{opacity:1}90%,100%{opacity:0}}
