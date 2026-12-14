@@ -29,15 +29,25 @@
   }
 
   // Motor común: estado de la pista y dibujo en un contexto de W×H.
-  function motor(alto = H) {
+  // Con niveles (partida completa), la velocidad sube a saltos cada SEG_NIVEL segundos.
+  const SEG_NIVEL = 15, VEL_BASE = 1.6, VEL_SALTO = 0.5, VEL_MAX = 5.6;
+  function motor(alto = H, niveles = false) {
     const m = {
+      nivel: 1, segundos: 0, aviso: 0,
       jugador: null, rivales: [], vel: 1.6, recorrido: 0, raya: 0, generar: 40, giro: 0, choque: 0,
       lluvia: [...Array(8)].map((_, i) => ({ x: i < 4 ? 3 + i * 6 : W - BORDE + 3 + (i - 4) * 6, y: Math.random() * alto, v: 0.6 + Math.random() })),
-      reiniciar() { m.jugador = { x: W / 2 - 5, y: alto - 30 }; m.rivales = []; m.vel = 1.6; m.recorrido = 0; m.raya = 0; m.generar = 40; m.giro = 0; m.choque = 0; },
+      reiniciar() { m.jugador = { x: W / 2 - 5, y: alto - 30 }; m.rivales = []; m.vel = 1.6; m.recorrido = 0; m.raya = 0; m.generar = 40; m.giro = 0; m.choque = 0; m.nivel = 1; m.segundos = 0; m.aviso = 0; },
       avanzar(dt, enMarcha) {
         for (const g of m.lluvia) { g.y += g.v * dt * (enMarcha ? 1 + m.vel / 2 : 0.6); if (g.y > alto + 8) g.y = -4; }
         if (!enMarcha) return false;
-        m.vel = Math.min(5, m.vel + 0.0009 * dt);
+        if (niveles) {
+          m.segundos += dt / 60;
+          const n = 1 + Math.floor(m.segundos / SEG_NIVEL);
+          if (n > m.nivel) { m.nivel = n; m.aviso = 90; }
+          const meta = Math.min(VEL_MAX, VEL_BASE + (m.nivel - 1) * VEL_SALTO);
+          m.vel = Math.min(meta, m.vel + 0.02 * dt);         // acelera en ~1 s hasta la velocidad del nivel
+        } else m.vel = Math.min(5, m.vel + 0.0009 * dt);
+        if (m.aviso > 0) m.aviso = Math.max(0, m.aviso - dt);
         m.recorrido += m.vel * dt * 0.5; m.raya += m.vel * dt;
         m.jugador.x = Math.max(BORDE + 2, Math.min(W - BORDE - 12, m.jugador.x + m.giro * (1.4 + m.vel * 0.25) * dt));
         m.generar -= m.vel * dt;
@@ -67,6 +77,13 @@
         }
         for (const r of m.rivales) ctx.drawImage(sprites[r.p], Math.round(r.x), Math.round(r.y));
         if (m.jugador) ctx.drawImage(sprites.oni, Math.round(m.jugador.x), Math.round(m.jugador.y));
+        if (m.aviso > 0 && !m.choque) {
+          ctx.globalAlpha = Math.min(1, m.aviso / 20);
+          ctx.fillStyle = 'rgba(11,13,12,.85)'; ctx.fillRect(BORDE + 6, 52, W - BORDE * 2 - 12, 30);
+          ctx.fillStyle = '#3ddc84'; ctx.font = 'bold 10px monospace'; ctx.textAlign = 'center';
+          ctx.fillText(`NIVEL ${m.nivel}`, W / 2, 65); ctx.font = '7px monospace'; ctx.fillText('¡más velocidad!', W / 2, 76);
+          ctx.textAlign = 'start'; ctx.globalAlpha = 1;
+        }
         if (m.choque > 0) {
           ctx.fillStyle = `rgba(224,48,58,${Math.min(0.55, m.choque / 40)})`; ctx.fillRect(0, 0, W, alto);
           ctx.fillStyle = '#ffcf4a';
@@ -92,7 +109,7 @@
     capa.setAttribute('aria-modal', 'true');
     capa.setAttribute('aria-label', 'Carrera digital');
     capa.innerHTML = `
-      <div class="j-hud"><span>Carrera digital</span><span class="j-dist">0 m</span><span class="j-rec">Récord ${record} m</span>
+      <div class="j-hud"><span>Carrera digital</span><span class="j-nivel">Nivel 1</span><span class="j-dist">0 m</span><span class="j-rec">Récord ${record} m</span>
         <button type="button" class="ico" data-a="salir" aria-label="Salir" data-tip="Salir (Esc)">${ICONOS.cerrar}</button></div>
       <div class="j-pista"><canvas width="${W}" height="${H}" aria-label="Pista de carreras"></canvas>
         <p class="j-msg" aria-live="polite"></p></div>
@@ -100,8 +117,8 @@
     document.body.appendChild(capa);
     document.body.classList.add('jugando');
     const ctx = capa.querySelector('canvas').getContext('2d');
-    const msg = capa.querySelector('.j-msg'), dist = capa.querySelector('.j-dist'), rec = capa.querySelector('.j-rec');
-    const m = motor();
+    const msg = capa.querySelector('.j-msg'), dist = capa.querySelector('.j-dist'), rec = capa.querySelector('.j-rec'), niv = capa.querySelector('.j-nivel');
+    const m = motor(H, true);
     let estado = 'listo', ultimoT = 0, raf = 0;
     const mensaje = t => { msg.textContent = t; msg.hidden = !t; };
 
@@ -110,7 +127,7 @@
       const dt = Math.min(2, (t - (ultimoT || t)) / 16.7); ultimoT = t;
       if (m.choque > 0) m.choque = Math.max(0, m.choque - dt);
       if (m.avanzar(dt, estado === 'jugando')) fin();
-      if (estado === 'jugando') dist.textContent = `${m.recorrido | 0} m`;
+      if (estado === 'jugando') { dist.textContent = `${m.recorrido | 0} m`; niv.textContent = `Nivel ${m.nivel}`; }
       m.dibujar(ctx);
     }
     function empezar() { m.reiniciar(); estado = 'jugando'; mensaje(''); }
@@ -118,7 +135,7 @@
       estado = 'fin'; m.choque = 40;
       const d = m.recorrido | 0;
       if (d > record) { record = d; try { localStorage.setItem('oni-carrera-record', d); } catch (e) {} rec.textContent = `Récord ${d} m`; }
-      mensaje(`Choque a ${d} m. Espacio o toca la pista para reintentar.`);
+      mensaje(`Choque a ${d} m (nivel ${m.nivel}). Espacio o toca la pista para reintentar.`);
     }
     function pausar(v) {
       if (v && estado === 'jugando') { estado = 'pausa'; mensaje('Pausa. Pulsa P o toca la pista para seguir.'); }
