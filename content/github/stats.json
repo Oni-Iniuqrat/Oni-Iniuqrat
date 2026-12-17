@@ -1,6 +1,6 @@
 {
   "fuente": "api.github.com",
-  "fecha_consulta": "2026-12-17T06:10:27.602Z",
+  "fecha_consulta": "2026-12-17T06:13:16.032Z",
   "estado": "ok",
   "usuario": "Oni-Iniuqrat",
   "perfil": "https://github.com/Oni-Iniuqrat",
@@ -9,7 +9,7 @@
     "estrellas": 0,
     "forks": 0,
     "seguidores": 0,
-    "commits_90_dias": 21,
+    "commits_90_dias": 22,
     "en_github_desde": "2026"
   },
   "lenguajes": [
@@ -106,7 +106,7 @@
       },
       {
         "inicio": "2026-12-14",
-        "commits": 12
+        "commits": 13
       }
     ]
   },
