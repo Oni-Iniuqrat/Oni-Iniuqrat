@@ -1,6 +1,6 @@
 {
   "fuente": "api.github.com",
-  "fecha_consulta": "2026-12-17T06:15:34.148Z",
+  "fecha_consulta": "2026-12-17T07:22:39.567Z",
   "estado": "ok",
   "usuario": "Oni-Iniuqrat",
   "perfil": "https://github.com/Oni-Iniuqrat",
@@ -16,16 +16,16 @@
     {
       "nombre": "Python",
       "bytes": 232694,
-      "pct": 41
+      "pct": 40.8
     },
     {
       "nombre": "PowerShell",
       "bytes": 198661,
-      "pct": 35
+      "pct": 34.8
     },
     {
       "nombre": "JavaScript",
-      "bytes": 67579,
+      "bytes": 67979,
       "pct": 11.9
     },
     {
@@ -41,12 +41,12 @@
     {
       "nombre": "Shell",
       "bytes": 8263,
-      "pct": 1.5
+      "pct": 1.4
     },
     {
       "nombre": "Batchfile",
-      "bytes": 2546,
-      "pct": 0.4
+      "bytes": 5289,
+      "pct": 0.9
     },
     {
       "nombre": "HTML",
@@ -121,7 +121,7 @@
     },
     {
       "nombre": "Auto_Clicker",
-      "descripcion": "",
+      "descripcion": "Automatización de clics del mouse portable, multiplataforma, sin red y siempre bajo control del usuario",
       "url": "https://github.com/Oni-Iniuqrat/Auto_Clicker",
       "estrellas": 0,
       "lenguaje": "Python",
