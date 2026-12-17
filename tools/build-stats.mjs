@@ -48,12 +48,41 @@ const lenguajes = Object.entries(bytes).sort((a, b) => b[1] - a[1])
 const hoy = new Date();
 const inicio = lunes(hoy); inicio.setUTCDate(inicio.getUTCDate() - 7 * (SEMANAS - 1));
 const semanas = [];
+
 for (let i = 0; i < SEMANAS; i++) {
-  const a = new Date(inicio); a.setUTCDate(a.getUTCDate() + 7 * i);
-  const b = new Date(a); b.setUTCDate(b.getUTCDate() + 6);
+  const a = new Date(inicio);
+  a.setUTCDate(a.getUTCDate() + 7 * i);
+
+  const b = new Date(a);
+  b.setUTCDate(b.getUTCDate() + 6);
+
   let commits = null;
-  try { commits = (await api(`/search/commits?q=${encodeURIComponent(`author:${usuario} committer-date:${dia(a)}..${dia(b)}`)}&per_page=1`)).total_count; } catch (e) {}
-  semanas.push({ inicio: dia(a), commits });
+
+  try {
+    const consulta = `author:${usuario} committer-date:${dia(a)}..${dia(b)}`;
+
+    const resultado = await api(
+      `/search/commits?q=${encodeURIComponent(consulta)}&per_page=1`
+    );
+
+    commits = resultado.total_count;
+
+    console.log(`[OK] Semana ${dia(a)}: ${commits} commits`);
+
+  } catch (e) {
+    console.error(`[ERROR] Semana ${dia(a)}: ${e.message}`);
+    throw e;
+  }
+
+  semanas.push({
+    inicio: dia(a),
+    commits
+  });
+
+  // Evita exceder el límite de consultas de búsqueda de GitHub.
+  if (i < SEMANAS - 1) {
+    await new Promise(resolve => setTimeout(resolve, 6500));
+  }
 }
 const conDatos = semanas.filter(s => s.commits !== null);
 
