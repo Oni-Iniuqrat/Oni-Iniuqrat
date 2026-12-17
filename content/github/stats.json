@@ -1,32 +1,57 @@
 {
   "fuente": "api.github.com",
-  "fecha_consulta": "2026-12-16T07:23:37.799Z",
+  "fecha_consulta": "2026-12-17T06:10:27.602Z",
   "estado": "ok",
   "usuario": "Oni-Iniuqrat",
   "perfil": "https://github.com/Oni-Iniuqrat",
   "resumen": {
-    "repositorios": 1,
+    "repositorios": 2,
     "estrellas": 0,
     "forks": 0,
     "seguidores": 0,
-    "commits_90_dias": 18,
+    "commits_90_dias": 21,
     "en_github_desde": "2026"
   },
   "lenguajes": [
     {
+      "nombre": "Python",
+      "bytes": 232694,
+      "pct": 41
+    },
+    {
+      "nombre": "PowerShell",
+      "bytes": 198661,
+      "pct": 35
+    },
+    {
       "nombre": "JavaScript",
       "bytes": 67579,
-      "pct": 77.7
+      "pct": 11.9
+    },
+    {
+      "nombre": "C#",
+      "bytes": 38299,
+      "pct": 6.7
     },
     {
       "nombre": "CSS",
       "bytes": 17638,
-      "pct": 20.3
+      "pct": 3.1
+    },
+    {
+      "nombre": "Shell",
+      "bytes": 8263,
+      "pct": 1.5
+    },
+    {
+      "nombre": "Batchfile",
+      "bytes": 2546,
+      "pct": 0.4
     },
     {
       "nombre": "HTML",
       "bytes": 1720,
-      "pct": 2
+      "pct": 0.3
     }
   ],
   "actividad": {
@@ -81,7 +106,7 @@
       },
       {
         "inicio": "2026-12-14",
-        "commits": 9
+        "commits": 12
       }
     ]
   },
@@ -92,7 +117,15 @@
       "url": "https://github.com/Oni-Iniuqrat/Oni-Iniuqrat",
       "estrellas": 0,
       "lenguaje": "JavaScript",
-      "actualizado": "2026-12-15"
+      "actualizado": "2026-12-17"
+    },
+    {
+      "nombre": "Auto_Clicker",
+      "descripcion": "",
+      "url": "https://github.com/Oni-Iniuqrat/Auto_Clicker",
+      "estrellas": 0,
+      "lenguaje": "Python",
+      "actualizado": "2026-12-17"
     }
   ]
 }
