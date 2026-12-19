@@ -1,6 +1,6 @@
 {
   "fuente": "api.github.com",
-  "fecha_consulta": "2026-12-18T07:27:20.534Z",
+  "fecha_consulta": "2026-12-19T07:07:07.604Z",
   "estado": "ok",
   "usuario": "Oni-Iniuqrat",
   "perfil": "https://github.com/Oni-Iniuqrat",
@@ -16,27 +16,27 @@
     {
       "nombre": "Python",
       "bytes": 234007,
-      "pct": 36.3
+      "pct": 35.7
     },
     {
       "nombre": "PowerShell",
       "bytes": 198661,
-      "pct": 30.8
+      "pct": 30.3
     },
     {
       "nombre": "Kotlin",
-      "bytes": 73121,
-      "pct": 11.3
+      "bytes": 84335,
+      "pct": 12.9
     },
     {
       "nombre": "JavaScript",
       "bytes": 67979,
-      "pct": 10.5
+      "pct": 10.4
     },
     {
       "nombre": "C#",
       "bytes": 38299,
-      "pct": 5.9
+      "pct": 5.8
     },
     {
       "nombre": "CSS",
@@ -117,19 +117,19 @@
   },
   "repositorios": [
     {
-      "nombre": "Oni-Iniuqrat",
-      "descripcion": "Introduce Myselft",
-      "url": "https://github.com/Oni-Iniuqrat/Oni-Iniuqrat",
-      "estrellas": 0,
-      "lenguaje": "JavaScript",
-      "actualizado": "2026-12-18"
-    },
-    {
       "nombre": "Auto_Clicker",
       "descripcion": "Automatización de clics del mouse portable, multiplataforma, sin red y siempre bajo control del usuario",
       "url": "https://github.com/Oni-Iniuqrat/Auto_Clicker",
       "estrellas": 0,
       "lenguaje": "Python",
+      "actualizado": "2026-12-19"
+    },
+    {
+      "nombre": "Oni-Iniuqrat",
+      "descripcion": "Introduce Myselft",
+      "url": "https://github.com/Oni-Iniuqrat/Oni-Iniuqrat",
+      "estrellas": 0,
+      "lenguaje": "JavaScript",
       "actualizado": "2026-12-18"
     }
   ]
