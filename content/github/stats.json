@@ -1,6 +1,6 @@
 {
   "fuente": "api.github.com",
-  "fecha_consulta": "2026-12-20T07:12:03.666Z",
+  "fecha_consulta": "2026-12-20T07:16:54.543Z",
   "estado": "ok",
   "usuario": "Oni-Iniuqrat",
   "perfil": "https://github.com/Oni-Iniuqrat",
@@ -117,20 +117,20 @@
   },
   "repositorios": [
     {
+      "nombre": "Oni-Iniuqrat",
+      "descripcion": "Introduce Myselft",
+      "url": "https://github.com/Oni-Iniuqrat/Oni-Iniuqrat",
+      "estrellas": 0,
+      "lenguaje": "JavaScript",
+      "actualizado": "2026-12-20"
+    },
+    {
       "nombre": "Auto_Clicker",
       "descripcion": "Automatización de clics del mouse portable, multiplataforma, sin red y siempre bajo control del usuario",
       "url": "https://github.com/Oni-Iniuqrat/Auto_Clicker",
       "estrellas": 0,
       "lenguaje": "Python",
       "actualizado": "2026-12-20"
-    },
-    {
-      "nombre": "Oni-Iniuqrat",
-      "descripcion": "Introduce Myselft",
-      "url": "https://github.com/Oni-Iniuqrat/Oni-Iniuqrat",
-      "estrellas": 0,
-      "lenguaje": "JavaScript",
-      "actualizado": "2026-12-19"
     }
   ]
 }
