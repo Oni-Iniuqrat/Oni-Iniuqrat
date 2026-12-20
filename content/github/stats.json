@@ -1,6 +1,6 @@
 {
   "fuente": "api.github.com",
-  "fecha_consulta": "2026-12-19T07:12:50.292Z",
+  "fecha_consulta": "2026-12-20T07:12:03.666Z",
   "estado": "ok",
   "usuario": "Oni-Iniuqrat",
   "perfil": "https://github.com/Oni-Iniuqrat",
@@ -15,48 +15,48 @@
   "lenguajes": [
     {
       "nombre": "Python",
-      "bytes": 234007,
+      "bytes": 256383,
       "pct": 35.7
     },
     {
       "nombre": "PowerShell",
-      "bytes": 198661,
-      "pct": 30.3
+      "bytes": 218995,
+      "pct": 30.5
     },
     {
       "nombre": "Kotlin",
-      "bytes": 84335,
-      "pct": 12.9
+      "bytes": 100487,
+      "pct": 14
     },
     {
       "nombre": "JavaScript",
       "bytes": 67979,
-      "pct": 10.4
+      "pct": 9.5
     },
     {
       "nombre": "C#",
-      "bytes": 38299,
-      "pct": 5.8
+      "bytes": 40955,
+      "pct": 5.7
     },
     {
       "nombre": "CSS",
       "bytes": 17638,
-      "pct": 2.7
+      "pct": 2.5
     },
     {
       "nombre": "Shell",
       "bytes": 8263,
-      "pct": 1.3
+      "pct": 1.2
     },
     {
       "nombre": "Batchfile",
       "bytes": 5289,
-      "pct": 0.8
+      "pct": 0.7
     },
     {
       "nombre": "HTML",
       "bytes": 1720,
-      "pct": 0.3
+      "pct": 0.2
     }
   ],
   "actividad": {
@@ -117,19 +117,19 @@
   },
   "repositorios": [
     {
-      "nombre": "Oni-Iniuqrat",
-      "descripcion": "Introduce Myselft",
-      "url": "https://github.com/Oni-Iniuqrat/Oni-Iniuqrat",
-      "estrellas": 0,
-      "lenguaje": "JavaScript",
-      "actualizado": "2026-12-19"
-    },
-    {
       "nombre": "Auto_Clicker",
       "descripcion": "Automatización de clics del mouse portable, multiplataforma, sin red y siempre bajo control del usuario",
       "url": "https://github.com/Oni-Iniuqrat/Auto_Clicker",
       "estrellas": 0,
       "lenguaje": "Python",
+      "actualizado": "2026-12-20"
+    },
+    {
+      "nombre": "Oni-Iniuqrat",
+      "descripcion": "Introduce Myselft",
+      "url": "https://github.com/Oni-Iniuqrat/Oni-Iniuqrat",
+      "estrellas": 0,
+      "lenguaje": "JavaScript",
       "actualizado": "2026-12-19"
     }
   ]
