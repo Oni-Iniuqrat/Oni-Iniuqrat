@@ -1,6 +1,6 @@
 {
   "fuente": "api.github.com",
-  "fecha_consulta": "2026-12-20T07:16:54.543Z",
+  "fecha_consulta": "2026-12-21T07:41:59.538Z",
   "estado": "ok",
   "usuario": "Oni-Iniuqrat",
   "perfil": "https://github.com/Oni-Iniuqrat",
@@ -16,37 +16,37 @@
     {
       "nombre": "Python",
       "bytes": 256383,
-      "pct": 35.7
+      "pct": 35.1
     },
     {
       "nombre": "PowerShell",
-      "bytes": 218995,
-      "pct": 30.5
+      "bytes": 222040,
+      "pct": 30.4
     },
     {
       "nombre": "Kotlin",
-      "bytes": 100487,
-      "pct": 14
+      "bytes": 109786,
+      "pct": 15
     },
     {
       "nombre": "JavaScript",
       "bytes": 67979,
-      "pct": 9.5
+      "pct": 9.3
     },
     {
       "nombre": "C#",
       "bytes": 40955,
-      "pct": 5.7
+      "pct": 5.6
     },
     {
       "nombre": "CSS",
       "bytes": 17638,
-      "pct": 2.5
+      "pct": 2.4
     },
     {
       "nombre": "Shell",
       "bytes": 8263,
-      "pct": 1.2
+      "pct": 1.1
     },
     {
       "nombre": "Batchfile",
@@ -61,10 +61,6 @@
   ],
   "actividad": {
     "semanas": [
-      {
-        "inicio": "2026-09-21",
-        "commits": 0
-      },
       {
         "inicio": "2026-09-28",
         "commits": 0
@@ -112,24 +108,28 @@
       {
         "inicio": "2026-12-14",
         "commits": 13
+      },
+      {
+        "inicio": "2026-12-21",
+        "commits": 0
       }
     ]
   },
   "repositorios": [
-    {
-      "nombre": "Oni-Iniuqrat",
-      "descripcion": "Introduce Myselft",
-      "url": "https://github.com/Oni-Iniuqrat/Oni-Iniuqrat",
-      "estrellas": 0,
-      "lenguaje": "JavaScript",
-      "actualizado": "2026-12-20"
-    },
     {
       "nombre": "Auto_Clicker",
       "descripcion": "Automatización de clics del mouse portable, multiplataforma, sin red y siempre bajo control del usuario",
       "url": "https://github.com/Oni-Iniuqrat/Auto_Clicker",
       "estrellas": 0,
       "lenguaje": "Python",
+      "actualizado": "2026-12-20"
+    },
+    {
+      "nombre": "Oni-Iniuqrat",
+      "descripcion": "Introduce Myselft",
+      "url": "https://github.com/Oni-Iniuqrat/Oni-Iniuqrat",
+      "estrellas": 0,
+      "lenguaje": "JavaScript",
       "actualizado": "2026-12-20"
     }
   ]
