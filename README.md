@@ -23,7 +23,7 @@
 
 <img src="assets/github/actividad.svg" alt="Commits por semana en los últimos 90 días" width="100%">
 
-<sub>Datos públicos de la API de GitHub, actualizados el 2026-12-24.</sub>
+<sub>Datos públicos de la API de GitHub, actualizados el 2026-12-25.</sub>
 
 ---
 
